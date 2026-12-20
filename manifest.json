@@ -8,19 +8,17 @@
   "short_name": "GESTION EFA",
   "start_url": "/",
   "theme_color": "#0b6b3a",
-  "icons": [
-    {
-      "src": "https://amadouidyanne-sys.github.io/icons/icon-192.png",
-      "isSquare": false,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
-    }
-  ],
-  "id": "gestion-efa",
-  "description": "application de gestion des notes des élèves et des bulletins scolaires du ci au cm2"
+  ""icons": [
+  {
+    "src": "./launchericon-192x192.png",
+    "sizes": "192x192",
+    "type": "image/png"
+  },
+  {
+    "src": "./launchericon-512x512.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }
+],"id": "gestion-efa",
+"description": "Application de gestion des notes des élèves et des bulletins scolaires du CI au CM2"
 }
