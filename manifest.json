@@ -1,24 +1,26 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "./",
   "name": "Gestion EFA-CI au CM2",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "GESTION EFA",
-  "start_url": "/",
+  "description": "Application de gestion des notes des élèves et des bulletins scolaires du CI au CM2",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
   "theme_color": "#0b6b3a",
-  ""icons": [
-  {
-    "src": "./launchericon-192x192.png",
-    "sizes": "192x192",
-    "type": "image/png"
-  },
-  {
-    "src": "./launchericon-512x512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }
-],"id": "gestion-efa",
-"description": "Application de gestion des notes des élèves et des bulletins scolaires du CI au CM2"
+  "icons": [
+    {
+      "src": "./launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
