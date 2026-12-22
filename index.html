@@ -466,6 +466,7 @@ function load() {
 let saveT = null;
 let cloudT = null;
 let lastCloudWriteAt = null;
+let lastLocalEditAt = 0;
 let cloudClient = null;
 let cloudUser = null;
 let applyingCloud = false;
@@ -474,6 +475,7 @@ let cloudChannel = null;
 const SUPABASE_URL = 'https://zvfrndjjsdfabrapfwbr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_P2pZNT1l9mo5SAPC-8Fobg_ZTTNvUDl';
 function save() {
+  lastLocalEditAt = Date.now();
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     const s = JSON.stringify(S);
@@ -517,7 +519,9 @@ function watchCloudChanges() {
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'efa_sync', filter: 'user_id=eq.' + cloudUser.id }, payload => {
       if (!payload.new || !payload.new.payload) return;
       // Ignorer l'écho de la sauvegarde envoyée par cet appareil : ne pas interrompre la saisie.
-      if (lastCloudWriteAt && payload.new.updated_at === lastCloudWriteAt) return;
+      if (lastCloudWriteAt && Date.parse(payload.new.updated_at) === Date.parse(lastCloudWriteAt)) return;
+      // Ne jamais remplacer les notes pendant une saisie locale récente.
+      if (Date.now() - lastLocalEditAt < 10000) return;
       applyingCloud = true;
       S = payload.new.payload;
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
