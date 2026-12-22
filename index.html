@@ -465,6 +465,7 @@ function load() {
 }
 let saveT = null;
 let cloudT = null;
+let lastCloudWriteAt = null;
 let cloudClient = null;
 let cloudUser = null;
 let applyingCloud = false;
@@ -480,7 +481,7 @@ function save() {
     catch (e) { memStore = s; setStatus('Non enregistré localement'); }
     if (cloudUser && !applyingCloud) {
       clearTimeout(cloudT);
-      cloudT = setTimeout(syncToCloud, 900);
+      cloudT = setTimeout(syncToCloud, 3000);
     }
   }, 250);
   setStatus('…');
@@ -489,8 +490,10 @@ function setStatus(t) { const e = $('#status'); if (e) e.textContent = t; }
 async function syncToCloud() {
   if (!cloudClient || !cloudUser || !navigator.onLine || applyingCloud) return;
   try {
-    const { error } = await cloudClient.from('efa_sync').upsert({ user_id: cloudUser.id, payload: S, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    const stamp = new Date().toISOString();
+    const { error } = await cloudClient.from('efa_sync').upsert({ user_id: cloudUser.id, payload: S, updated_at: stamp }, { onConflict: 'user_id' });
     if (error) throw error;
+    lastCloudWriteAt = stamp;
     setStatus('Synchronisé ✓');
   } catch (e) { console.error('Supabase sync:', e); setStatus('Hors ligne / synchronisation à vérifier'); }
 }
@@ -513,6 +516,8 @@ function watchCloudChanges() {
   cloudChannel = cloudClient.channel('efa-sync-' + cloudUser.id)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'efa_sync', filter: 'user_id=eq.' + cloudUser.id }, payload => {
       if (!payload.new || !payload.new.payload) return;
+      // Ignorer l'écho de la sauvegarde envoyée par cet appareil : ne pas interrompre la saisie.
+      if (lastCloudWriteAt && payload.new.updated_at === lastCloudWriteAt) return;
       applyingCloud = true;
       S = payload.new.payload;
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
