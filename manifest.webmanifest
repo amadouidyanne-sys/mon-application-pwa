@@ -5,7 +5,30 @@
       "type": "image/png"
     },
     {
-      "src": "launchericon-512x512.png.png",
+     "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }{
+  "name": "Inventaire magasin",
+  "short_name": "Inventaire",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b6b3a",
+  "theme_color": "#0b6b3a",
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
@@ -15,4 +38,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ]
+}
   ]
