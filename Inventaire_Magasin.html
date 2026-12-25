@@ -1,0 +1,203 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inventaire magasin</title><meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><style>:root{--g:#0b6b3a;--ink:#1f2a37;--mut:#6b7280;--bg:#f3f4f6;--line:#d9dde3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 6px #0003}
+header.top b{flex:1;font-size:16px}#back{background:#ffffff26;border:0;color:#fff;border-radius:8px;padding:6px 12px;font-size:15px}#status{font-size:12px;opacity:.85}
+main{max-width:900px;margin:0 auto;padding:12px 12px 70px}
+.hero{background:var(--g);color:#fff;border-radius:14px;padding:16px;text-align:center;border-bottom:5px solid #c9a227}.hero small{opacity:.8;letter-spacing:.1em}.hero h1{margin:4px 0;font-size:24px}.hero p{margin:0;opacity:.9}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.k{display:block;background:#fff;border-radius:12px;padding:10px 12px;border-left:6px solid var(--c);text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0001}
+.k span{display:block;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase}.k b{display:block;font-size:20px;color:var(--c);margin:2px 0;word-break:break-word}.k small{color:var(--mut);font-size:11px}
+.k.big{grid-column:1/-1;background:var(--c)}.k.big span,.k.big b,.k.big small{color:#fff}.k.big b{font-size:26px}
+.sec{margin:16px 2px 6px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:10px 6px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;text-align:center;font-size:14px;box-shadow:0 2px 4px #0002}.btn .ic{font-size:22px}
+.ph h2{margin:6px 2px 0;font-size:20px}.ph p{margin:2px 2px 10px;color:var(--mut);font-size:13px}
+.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}.card h3{margin:0 0 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input,select,button{font:inherit}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+button,.filebtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink);cursor:pointer;display:inline-block}
+button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}button.danger{color:#b91c1c;border-color:#b91c1c}.ghost{background:transparent;font-size:13px}
+.del{border:0;background:transparent;color:#b91c1c;font-size:18px;padding:4px 10px;width:auto}
+label.f{display:block;margin:6px 0}label.f span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.pr{background:#fff;border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 3px #0001}.prh{display:flex;gap:6px}.nm{font-weight:700;flex:1}
+.prg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.prg label{font-size:12px;color:var(--mut)}.prg label input{margin-top:2px}
+.qt{display:flex;gap:4px;margin-top:2px}.qt input{text-align:center;font-weight:700}.qt button{width:44px;font-size:20px;padding:0;font-weight:700}
+.pt{background:#ecfdf5;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center}.pt span{font-size:12px;color:var(--mut)}.pt b{color:var(--g);font-size:17px}
+.li{display:flex;gap:6px;align-items:center;margin:6px 0;background:#fff;padding:8px;border-radius:10px}.li .am{width:130px;text-align:right}.li .u{font-size:12px;color:var(--mut)}
+.tot{position:sticky;bottom:0;background:#1f2a37;color:#fff;border-radius:12px;padding:10px 14px;margin-top:12px}.tot div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.tot b{font-size:17px}
+.mut{color:var(--mut);font-size:13px}.c,.ctr{text-align:center}.msg{margin-top:8px;font-weight:600;color:var(--g)}.clh{display:flex;gap:8px;align-items:center}.clh b{flex:1}
+.sheet{background:#fff;border-radius:12px;padding:12px}table.bt{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px}.bt th,.bt td{border:1px solid #888;padding:3px 6px}.bt th{background:#e8efe9}.bt td.r{text-align:right;white-space:nowrap}.bt tr.tt td{font-weight:700;background:#f3f4f6}.bt small{color:var(--mut);font-weight:400}.sign{display:flex;justify-content:space-around;margin-top:30px}
+@page{size:A4;margin:12mm}
+@media print{header.top,.bar,#back{display:none!important}body{background:#fff}main{padding:0;max-width:none}.sheet{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
+</style></head><body>
+<header class="top"><button id="back" style="visibility:hidden">◄ Accueil</button><b>Inventaire du magasin</b><span id="status"></span></header><main id="view"></main><script>
+const KEY='inventaire_magasin_v1';
+let S=null;
+const $=(s,e)=>(e||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:0};
+const isN=v=>typeof v==='number'&&isFinite(v);
+function money(x){const r=Math.round((x||0)*100)/100;const neg=r<0;const [a,b]=Math.abs(r).toFixed(2).split('.');const t=a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return (neg?'−':'')+t+(b==='00'?'':','+b)}
+const cur=()=>' '+(S.devise||'FCFA');
+const M=x=>money(x)+cur();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+
+function def(){return{magasin:'Mon magasin',devise:'FCFA',val:'achat',fonds:0,fondsNote:'Capital de départ',
+ produits:[],liquidite:[{id:uid(),nom:'Caisse',montant:0},{id:uid(),nom:'Banque',montant:0},{id:uid(),nom:'Mobile money (Wave / Orange Money)',montant:0}],
+ clients:[],fournisseurs:[],historique:[]}}
+function load(){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}
+ if(r){try{S=JSON.parse(r)}catch(e){}}if(!S)S=def()}
+let st=null;function save(){clearTimeout(st);setS('…');st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));setS('Enregistré')}catch(e){setS('Non enregistré')}},250)}
+function setS(t){const e=$('#status');if(e)e.textContent=t}
+
+/* ===== Calculs ===== */
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function pu(p){return S.val==='vente'?num(p.vente):num(p.achat)}
+function calc(){
+ const marchandises=sum(S.produits,p=>pu(p)*num(p.qte));
+ const venteTot=sum(S.produits,p=>num(p.vente)*num(p.qte)), achatTot=sum(S.produits,p=>num(p.achat)*num(p.qte));
+ const liquidite=sum(S.liquidite,x=>num(x.montant)), clients=sum(S.clients,x=>num(x.montant)), fournisseurs=sum(S.fournisseurs,x=>num(x.montant));
+ const avoirGlobal=marchandises+liquidite+clients, avoirReel=avoirGlobal-fournisseurs, fonds=num(S.fonds), benefice=avoirReel-fonds;
+ return{marchandises,liquidite,clients,avoirGlobal,fournisseurs,avoirReel,fonds,benefice,venteTot,achatTot,marge:venteTot-achatTot,
+  nbProduits:S.produits.filter(p=>p.nom).length,nbArticles:sum(S.produits,p=>num(p.qte))}}
+
+/* ===== Routeur ===== */
+const R={};
+function render(){const [,pg,a]=(location.hash||'#/home').split('/');let v=$('#view');const nv=v.cloneNode(false);v.replaceWith(nv);v=nv;window.scrollTo(0,0);
+ document.body.dataset.pg=pg||'home';$('#back').style.visibility=(pg&&pg!=='home')?'visible':'hidden';(R[pg]||R.home)(v,a)}
+window.addEventListener('hashchange',render);
+const head=(t,s)=>`<div class="ph"><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div>`;
+
+/* ===== Tableau de bord ===== */
+function kpis(c){return[
+ ['Marchandises total','marchandises',c.marchandises,'Σ quantité × prix unitaire ('+(S.val==='vente'?'prix de vente':"prix d'achat")+')','#0e7490','#/produits'],
+ ['Liquidité','liquidite',c.liquidite,'Caisse + banque + mobile money','#0b6b3a','#/liquidite'],
+ ['Clients','clients',c.clients,'Ce que les clients vous doivent','#6d28d9','#/clients'],
+ ['Avoir global','avoirGlobal',c.avoirGlobal,'Marchandises + liquidité + clients','#1f2a37',''],
+ ['Fournisseurs','fournisseurs',c.fournisseurs,'Ce que vous devez aux fournisseurs','#b45309','#/fournisseurs'],
+ ['Avoir réel','avoirReel',c.avoirReel,'Avoir global − fournisseurs','#1f2a37',''],
+ ['Fonds','fonds',c.fonds,'Capital de départ','#6b7280','#/fonds'],
+ ['Bénéfice global','benefice',c.benefice,'Avoir réel − fonds',c.benefice>=0?'#0b6b3a':'#b91c1c','']]}
+R.home=v=>{const c=calc();
+ v.innerHTML=`<div class="hero"><small>INVENTAIRE</small><h1>${esc(S.magasin)}</h1><p>${c.nbProduits} produits · ${money(c.nbArticles)} articles comptés</p></div>
+ <div class="kp">${kpis(c).map(k=>`<${k[5]?'a href="'+k[5]+'"':'div'} class="k ${k[1]==='benefice'?'big':''}" style="--c:${k[4]}"><span>${k[0]}</span><b>${M(k[2])}</b><small>${k[3]}</small></${k[5]?'a':'div'}>`).join('')}</div>
+ <div class="sec">Menu</div><div class="grid3">
+ <a class="btn" style="background:#0e7490" href="#/produits"><span class="ic">📦</span>Comptage des produits</a>
+ <a class="btn" style="background:#0b6b3a" href="#/liquidite"><span class="ic">💵</span>Liquidité</a>
+ <a class="btn" style="background:#6d28d9" href="#/clients"><span class="ic">🧑‍🤝‍🧑</span>Clients</a>
+ <a class="btn" style="background:#b45309" href="#/fournisseurs"><span class="ic">🚚</span>Fournisseurs</a>
+ <a class="btn" style="background:#6b7280" href="#/fonds"><span class="ic">🏦</span>Fonds</a>
+ <a class="btn" style="background:#1f2a37" href="#/synthese"><span class="ic">🧾</span>Synthèse / Imprimer</a>
+ <a class="btn" style="background:#be123c" href="#/historique"><span class="ic">🕘</span>Historique</a>
+ <a class="btn" style="background:#475569" href="#/params"><span class="ic">⚙️</span>Paramètres</a></div>`};
+
+/* ===== Produits / comptage ===== */
+R.produits=v=>{
+ v.innerHTML=head('Comptage des produits','Saisissez la quantité comptée : prix total et marchandises se calculent seuls.')+
+ `<div class="bar"><input id="q" placeholder="🔍 Rechercher un produit…" style="flex:1"><button class="pri" id="add">+ Produit</button></div>
+  <div class="bar"><button id="sort" class="ghost">A→Z</button><button id="zero" class="ghost">Remettre les quantités à zéro</button><button id="snap" class="ghost">💾 Enregistrer l'inventaire</button></div>
+  <div id="list"></div><div class="tot" id="ptot"></div>`;
+ const cur_=cur();
+ const rowHtml=p=>`<div class="pr" data-id="${p.id}"><div class="prh"><input class="nm" data-f="nom" placeholder="Nom du produit" value="${esc(p.nom)}"><button class="del" data-del="${p.id}">✕</button></div>
+  <div class="prg"><label>Prix d'achat<input data-f="achat" inputmode="decimal" value="${p.achat===''||p.achat==null?'':p.achat}"></label>
+  <label>Prix de vente<input data-f="vente" inputmode="decimal" value="${p.vente===''||p.vente==null?'':p.vente}"></label>
+  <label>Quantité<div class="qt"><button data-m="-1">−</button><input data-f="qte" inputmode="decimal" value="${p.qte===''||p.qte==null?'':p.qte}"><button data-m="1">+</button></div></label>
+  <div class="pt"><span>Prix total</span><b data-t>${M(pu(p)*num(p.qte))}</b></div></div></div>`;
+ const draw=()=>{const f=($('#q').value||'').toLowerCase();const L=S.produits.filter(p=>!f||(p.nom||'').toLowerCase().includes(f));
+  $('#list').innerHTML=L.length?L.map(rowHtml).join(''):`<p class="mut c">${S.produits.length?'Aucun résultat.':'Aucun produit. Touchez « + Produit » pour commencer.'}</p>`;tot()};
+ const tot=()=>{const c=calc();$('#ptot').innerHTML=`<div><span>Marchandises total</span><b>${M(c.marchandises)}</b></div><div><span>Marge potentielle (vente − achat)</span><b>${M(c.marge)}</b></div><div><span>${c.nbProduits} produits · articles</span><b>${money(c.nbArticles)}</b></div>`};
+ draw();
+ $('#q').oninput=draw;
+ v.onclick=e=>{const t=e.target;
+  if(t.id==='add'){S.produits.unshift({id:uid(),nom:'',achat:'',vente:'',qte:''});$('#q').value='';save();draw();const i=$('#list .nm');if(i)i.focus()}
+  if(t.id==='sort'){S.produits.sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr'));save();draw()}
+  if(t.id==='zero'&&confirm('Remettre toutes les quantités à zéro (nouveau comptage) ? Les produits et prix sont conservés.')){S.produits.forEach(p=>p.qte='');save();draw()}
+  if(t.id==='snap'){const n=prompt("Nom de cet inventaire :",'Inventaire du '+fdate(today()));if(n){S.historique.unshift({id:uid(),date:today(),nom:n,c:calc(),nb:S.produits.length});save();alert('Inventaire enregistré dans l\'historique.')}}
+  const d=t.closest('[data-del]');if(d){const p=S.produits.find(x=>x.id===d.dataset.del);if(confirm('Supprimer '+(p.nom||'ce produit')+' ?')){S.produits=S.produits.filter(x=>x!==p);save();draw()}}
+  const m=t.closest('[data-m]');if(m){const row=m.closest('.pr');const p=S.produits.find(x=>x.id===row.dataset.id);p.qte=Math.max(0,num(p.qte)+(+m.dataset.m));row.querySelector('[data-f=qte]').value=p.qte;row.querySelector('[data-t]').textContent=M(pu(p)*num(p.qte));save();tot()}};
+ v.oninput=e=>{const t=e.target;if(!t.dataset.f)return;const row=t.closest('.pr');if(!row)return;const p=S.produits.find(x=>x.id===row.dataset.id);
+  p[t.dataset.f]=t.dataset.f==='nom'?t.value:t.value;row.querySelector('[data-t]').textContent=M(pu(p)*num(p.qte));save();tot()};
+ v.addEventListener('focusin',e=>{if(e.target.matches('.prg input'))e.target.select()});
+};
+
+/* ===== Listes génériques (liquidité, clients, fournisseurs) ===== */
+function listPage(key,title,sub,label,placeholder,unit){
+ R[key]=v=>{const draw=()=>{const L=S[key];const tot=sum(L,x=>num(x.montant));
+  v.innerHTML=head(title,sub)+`<div class="bar"><button class="pri" id="add">+ ${label}</button></div>
+  ${L.map(x=>`<div class="li" data-id="${x.id}"><input class="nm" data-f="nom" placeholder="${placeholder}" value="${esc(x.nom)}"><input class="am" data-f="montant" inputmode="decimal" placeholder="0" value="${x.montant===''||x.montant==null?'':x.montant}"><span class="u">${esc(S.devise)}</span><button class="del" data-del="${x.id}">✕</button></div>`).join('')||`<p class="mut c">Rien pour le moment.</p>`}
+  <div class="tot"><div><span>Total ${unit}</span><b id="tt">${M(tot)}</b></div></div>`};
+  draw();
+  v.onclick=e=>{if(e.target.id==='add'){S[key].push({id:uid(),nom:'',montant:''});save();draw();const a=v.querySelectorAll('.li .nm');a[a.length-1].focus()}
+   const d=e.target.closest('[data-del]');if(d){const x=S[key].find(q=>q.id===d.dataset.del);if(confirm('Supprimer '+(x.nom||'cette ligne')+' ?')){S[key]=S[key].filter(q=>q!==x);save();draw()}}};
+  v.oninput=e=>{const t=e.target;if(!t.dataset.f)return;const x=S[key].find(q=>q.id===t.closest('.li').dataset.id);x[t.dataset.f]=t.value;$('#tt').textContent=M(sum(S[key],q=>num(q.montant)));save()};
+  v.addEventListener('focusin',e=>{if(e.target.matches('.am'))e.target.select()})}}
+listPage('liquidite','Liquidité','Argent disponible : caisse, banque, mobile money…','Compte','Ex. : Caisse','liquidité');
+listPage('clients','Clients','Montants que vos clients vous doivent (crédits).','Client','Nom du client','clients');
+listPage('fournisseurs','Fournisseurs','Montants que vous devez à vos fournisseurs.','Fournisseur','Nom du fournisseur','fournisseurs');
+
+R.fonds=v=>{v.innerHTML=head('Fonds','Le capital que vous avez investi au départ dans le magasin. Il sert à calculer le bénéfice.')+
+ `<div class="card"><label class="f"><span>Montant du fonds (${esc(S.devise)})</span><input id="fo" inputmode="decimal" value="${S.fonds||''}" placeholder="0"></label>
+ <label class="f"><span>Note</span><input id="fn" value="${esc(S.fondsNote)}"></label><p class="mut" id="fv">${M(num(S.fonds))}</p></div>`;
+ $('#fo').oninput=e=>{S.fonds=e.target.value;$('#fv').textContent=M(num(S.fonds));save()};$('#fn').oninput=e=>{S.fondsNote=e.target.value;save()}};
+
+/* ===== Synthèse ===== */
+R.synthese=v=>{const c=calc();
+ v.innerHTML=head('Synthèse de l\'inventaire',fdate(today()))+`<div class="bar"><button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div>
+ <div class="sheet"><h3 class="ctr">${esc(S.magasin)} — INVENTAIRE DU ${fdate(today())}</h3>
+ <table class="bt"><tbody>${kpis(c).map(k=>`<tr class="${['avoirGlobal','avoirReel','benefice'].includes(k[1])?'tt':''}"><td>${k[0]}<br><small>${k[3]}</small></td><td class="r">${M(k[2])}</td></tr>`).join('')}</tbody></table>
+ <h4>Détail des produits</h4><table class="bt"><thead><tr><th>Produit</th><th>PU ${S.val==='vente'?'vente':'achat'}</th><th>Qté</th><th>Prix total</th></tr></thead><tbody>
+ ${S.produits.filter(p=>p.nom).map(p=>`<tr><td>${esc(p.nom)}</td><td class="r">${money(pu(p))}</td><td class="r">${money(num(p.qte))}</td><td class="r">${money(pu(p)*num(p.qte))}</td></tr>`).join('')}
+ <tr class="tt"><td colspan="3">MARCHANDISES TOTAL</td><td class="r">${money(c.marchandises)}</td></tr></tbody></table>
+ ${[['liquidite','Liquidité'],['clients','Clients'],['fournisseurs','Fournisseurs']].map(([k,t])=>S[k].length?`<h4>${t}</h4><table class="bt"><tbody>${S[k].map(x=>`<tr><td>${esc(x.nom)}</td><td class="r">${money(num(x.montant))}</td></tr>`).join('')}<tr class="tt"><td>Total</td><td class="r">${money(sum(S[k],x=>num(x.montant)))}</td></tr></tbody></table>`:'').join('')}
+ <div class="sign"><div>Le gérant</div><div>Signature</div></div></div>`};
+
+/* ===== Historique ===== */
+R.historique=v=>{v.innerHTML=head('Historique','Inventaires enregistrés (bouton 💾 dans Comptage des produits).')+
+ (S.historique.map((h,i)=>`<div class="card"><div class="clh"><b>${esc(h.nom)}</b><span class="mut">${fdate(h.date)}</span><button class="del" data-del="${i}">✕</button></div>
+ <table class="bt sm"><tbody><tr><td>Marchandises</td><td class="r">${M(h.c.marchandises)}</td></tr><tr><td>Liquidité</td><td class="r">${M(h.c.liquidite)}</td></tr><tr><td>Clients</td><td class="r">${M(h.c.clients)}</td></tr><tr><td>Avoir global</td><td class="r">${M(h.c.avoirGlobal)}</td></tr><tr><td>Fournisseurs</td><td class="r">${M(h.c.fournisseurs)}</td></tr><tr><td>Avoir réel</td><td class="r">${M(h.c.avoirReel)}</td></tr><tr><td>Fonds</td><td class="r">${M(h.c.fonds)}</td></tr><tr class="tt"><td>Bénéfice global</td><td class="r">${M(h.c.benefice)}</td></tr></tbody></table></div>`).join('')||'<p class="mut c">Aucun inventaire enregistré.</p>');
+ v.onclick=e=>{const d=e.target.closest('[data-del]');if(d&&confirm('Supprimer cet inventaire de l\'historique ?')){S.historique.splice(+d.dataset.del,1);save();render()}}};
+
+/* ===== Paramètres, sauvegarde, export ===== */
+function download(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
+ files.forEach(([name,text])=>{const nb=enc.encode(name),d=enc.encode(text),crc=crc32(d);const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),0,0]);parts.push(lh,nb,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);off+=lh.length+nb.length+d.length});
+ const cdl=cd.reduce((a,b)=>a+b.length,0);parts.push(...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),0,0]));
+ return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function exportXlsx(){const c=calc();
+ const col=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+ const sh=rows=>'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>v===''||v==null?'':typeof v==='number'?`<c r="${col(j+1)}${i+1}"><v>${v}</v></c>`:`<c r="${col(j+1)}${i+1}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>';
+ const sheets=[['Synthèse',[[S.magasin+' — Inventaire du '+fdate(today())],[],...kpis(c).map(k=>[k[0],Math.round(k[2]*100)/100,k[3]])]],
+  ['Produits',[['Produit',"Prix d'achat",'Prix de vente','Quantité','Prix total'],...S.produits.filter(p=>p.nom).map(p=>[p.nom,num(p.achat),num(p.vente),num(p.qte),pu(p)*num(p.qte)]),['MARCHANDISES TOTAL','','','',c.marchandises]]],
+  ['Liquidité',[['Compte','Montant'],...S.liquidite.map(x=>[x.nom,num(x.montant)])]],['Clients',[['Client','Montant dû'],...S.clients.map(x=>[x.nom,num(x.montant)])]],['Fournisseurs',[['Fournisseur','Montant dû'],...S.fournisseurs.map(x=>[x.nom,num(x.montant)])]]];
+ const f=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${esc(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>']];
+ sheets.forEach((s,i)=>f.push([`xl/worksheets/sheet${i+1}.xml`,sh(s[1])]));return zip(f)}
+R.params=v=>{v.innerHTML=head('Paramètres')+`<div class="card"><label class="f"><span>Nom du magasin</span><input id="mg" value="${esc(S.magasin)}"></label>
+ <label class="f"><span>Devise</span><input id="dv" value="${esc(S.devise)}"></label>
+ <label class="f"><span>Les marchandises sont valorisées au</span><select id="vl"><option value="achat">Prix d'achat (recommandé)</option><option value="vente">Prix de vente</option></select></label></div>
+ <div class="card"><h3>Sauvegarde</h3><p class="mut">Les données sont dans cet appareil. Sauvegardez régulièrement.</p>
+ <div class="bar"><button class="pri" id="xj">⬇ Sauvegarde (.json)</button><button id="xx">⬇ Export Excel (.xlsx)</button><label class="filebtn">⬆ Restaurer une sauvegarde<input type="file" id="ij" accept=".json" hidden></label></div>
+ <div class="bar"><button class="danger" id="rs">Tout effacer</button></div><div class="msg" id="msg"></div></div>`;
+ $('#vl').value=S.val;
+ v.oninput=e=>{if(e.target.id==='mg')S.magasin=e.target.value;if(e.target.id==='dv')S.devise=e.target.value;save()};
+ v.onchange=async e=>{if(e.target.id==='vl'){S.val=e.target.value;save()}
+  if(e.target.id==='ij'&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(!o.produits)throw 0;if(!confirm('Remplacer les données actuelles ?'))return;S=o;save();$('#msg').textContent='Sauvegarde restaurée.'}catch(x){$('#msg').textContent='Fichier invalide.'}}};
+ v.onclick=e=>{const i=e.target.id;const d=today();
+  if(i==='xj')download('Inventaire_sauvegarde_'+d+'.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
+  if(i==='xx')download('Inventaire_'+d+'.xlsx',exportXlsx());
+  if(i==='rs'&&confirm('Effacer TOUTES les données ?')&&confirm('Dernière confirmation : tout sera perdu.')){S=def();save();render()}}};
+
+document.addEventListener('DOMContentLoaded',()=>{load();$('#back').onclick=()=>{location.hash='#/home'};if(!location.hash)location.hash='#/home';else render();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if(typeof module!=='undefined'&&typeof window==='undefined')module.exports={};
+
+</script></body></html>

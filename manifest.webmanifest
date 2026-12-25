@@ -1,0 +1,29 @@
+{
+ "name": "Inventaire du magasin",
+ "short_name": "Inventaire",
+ "description": "Inventaire, stock, clients, fournisseurs et b\u00e9n\u00e9fice",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b6b3a",
+ "theme_color": "#0b6b3a",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

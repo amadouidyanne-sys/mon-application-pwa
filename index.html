@@ -1,954 +1,287 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gestion EFA</title><meta name="theme-color" content="#0b6b3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>:root{--g:#0b6b3a;--gd:#084d2a;--gold:#c9a227;--ink:#1f2a37;--mut:#6b7280;--bg:#f3f4f6;--line:#d9dde3}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inventaire magasin</title><meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><style>:root{--g:#0b6b3a;--ink:#1f2a37;--mut:#6b7280;--bg:#f3f4f6;--line:#d9dde3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 6px #0003}
-header.top b{flex:1;font-size:16px}#back{background:#ffffff26;border:0;color:#fff;border-radius:8px;padding:6px 12px;font-size:15px}
-#status{font-size:12px;opacity:.85}
-main{max-width:1100px;margin:0 auto;padding:12px 12px 60px}
-.hero{background:var(--g);color:#fff;border-radius:14px;padding:18px 16px;text-align:center;border-bottom:5px solid var(--gold)}
-.hero small{opacity:.8;font-size:11px}.hero h1{margin:6px 0 2px;font-size:24px}.hero p{margin:0;opacity:.9}.ecole{margin-top:8px;font-size:13px;background:#0003;border-radius:8px;padding:4px 8px;display:inline-block}
-.sec{margin:16px 2px 6px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid1{display:grid;gap:8px}
-.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:10px 6px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;text-align:center;font-size:14px;box-shadow:0 2px 4px #0002}
-.btn:active{transform:scale(.97)}.btn .ic{font-size:22px}
-.btn.g{background:#0b6b3a}.btn.t{background:#0e7490}.btn.v{background:#6d28d9}.btn.a{background:#b45309}.btn.r{background:#be123c}
-.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+header.top b{flex:1;font-size:16px}#back{background:#ffffff26;border:0;color:#fff;border-radius:8px;padding:6px 12px;font-size:15px}#status{font-size:12px;opacity:.85}
+main{max-width:900px;margin:0 auto;padding:12px 12px 70px}
+.hero{background:var(--g);color:#fff;border-radius:14px;padding:16px;text-align:center;border-bottom:5px solid #c9a227}.hero small{opacity:.8;letter-spacing:.1em}.hero h1{margin:4px 0;font-size:24px}.hero p{margin:0;opacity:.9}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.k{display:block;background:#fff;border-radius:12px;padding:10px 12px;border-left:6px solid var(--c);text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0001}
+.k span{display:block;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase}.k b{display:block;font-size:20px;color:var(--c);margin:2px 0;word-break:break-word}.k small{color:var(--mut);font-size:11px}
+.k.big{grid-column:1/-1;background:var(--c)}.k.big span,.k.big b,.k.big small{color:#fff}.k.big b{font-size:26px}
+.sec{margin:16px 2px 6px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:10px 6px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;text-align:center;font-size:14px;box-shadow:0 2px 4px #0002}.btn .ic{font-size:22px}
 .ph h2{margin:6px 2px 0;font-size:20px}.ph p{margin:2px 2px 10px;color:var(--mut);font-size:13px}
-.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}.card h3{margin:0 0 8px;font-size:16px}.card h3 small{color:var(--mut);font-weight:400;font-size:12px}
-.card.act{outline:2px solid var(--g)}.clh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.clh h3{flex:1;margin:0}
-.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.stats a{background:var(--bg);border-radius:10px;padding:8px 2px;text-decoration:none;color:var(--ink)}.stats b{display:block;font-size:20px;color:var(--g)}.stats span{font-size:12px;color:var(--mut)}
-.how{margin:0;padding-left:20px}.how li{margin:5px 0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-label.f{display:block}label.f span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}.card h3{margin:0 0 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 input,select,button{font:inherit}
-input[type=text],input:not([type]),input[type=date],select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.tab{flex:1;min-width:54px;text-align:center;padding:8px 6px;border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;border:1px solid var(--line)}.tab.on{background:var(--g);color:#fff;border-color:var(--g)}
-.seg{display:flex;background:#e5e7eb;border-radius:10px;padding:3px;margin:2px 0 8px}.seg a{flex:1;text-align:center;padding:8px 4px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}.seg a.on{background:#fff;font-weight:700;box-shadow:0 1px 3px #0002}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.bar select{width:auto;max-width:100%;flex:1;min-width:180px}
-button,.mini,.filebtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
-button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}.ghost{background:transparent}
-.mini{padding:5px 10px;font-size:13px}.del{border:0;background:transparent;color:#b91c1c;font-size:16px;padding:4px 8px}.mut{color:var(--mut);font-size:13px}
-.msg{margin-top:8px;font-weight:600;color:var(--g)}
-.tw{overflow:auto;background:#fff;border-radius:10px;border:1px solid var(--line);max-height:75vh}
-table.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
-.tb th,.tb td{border-bottom:1px solid #eceff3;border-right:1px solid #f1f3f6;padding:3px 5px;white-space:nowrap;text-align:left}
-.tb thead th{position:sticky;top:0;background:#0b6b3a;color:#fff;z-index:2;font-weight:600;text-align:center}.tb thead th em{display:block;font-style:normal;font-weight:400;font-size:11px;opacity:.85}
-.tb td.n,.tb th.n{position:sticky;left:0;background:#f8fafc;z-index:1;width:34px;text-align:center;color:var(--mut)}.tb thead th.n{background:#0b6b3a;z-index:3}
-.notes td.nm,.notes th.nm{position:sticky;left:34px;background:#fff;z-index:1;min-width:150px;font-weight:600;white-space:normal;box-shadow:2px 0 3px #0001}.notes thead th.nm{background:#0b6b3a;z-index:3}
-.tb td.c{text-align:center}.tb td.b{font-weight:700}.tb td.w{white-space:normal;min-width:190px}
-td.ok{background:#dcfce7;color:#166534}td.ko{background:#fee2e2;color:#991b1b}
-tr.tot td{background:#f3f4f6;font-weight:700}
-.tb input{padding:5px 6px;border:1px solid transparent;border-radius:6px;background:transparent}.tb input:focus{background:#fff;border-color:var(--g);outline:none}.tb select{padding:5px 2px}
-input.ni{width:62px;text-align:center}input.ni.bad{background:#fee2e2;border-color:#ef4444}
-.filebtn{background:#fff}
-.sheet{background:#fff;border-radius:12px;padding:12px;margin-top:8px}.sheet .card{box-shadow:none;border:1px solid var(--line)}
-.ofhead{display:flex;justify-content:space-between;gap:10px;font-size:11px;line-height:1.35;margin-bottom:8px}.ofhead .r{text-align:right}
-.sm{font-size:13px}.sign,.sign3{display:flex;justify-content:space-around;text-align:center;margin-top:22px;font-size:13px;gap:8px}
-.bul{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;font-size:12.5px}
-.idl{border:1px solid #333;padding:5px 8px;margin:6px 0;line-height:1.55}
-table.bt{width:100%;border-collapse:collapse;margin:6px 0}.bt th,.bt td{border:1px solid #444;padding:2px 6px}.bt th{background:#e8efe9}.bt td.c{text-align:center}.bt tr.tt td{font-weight:700;background:#f3f4f6}
-.obs{margin:8px 0 0;font-size:12px;overflow:hidden;white-space:nowrap}
-@media(max-width:560px){.grid3{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.btn{min-height:68px;font-size:13px}.hero h1{font-size:21px}}
-@page{size:A4;margin:10mm}
-@media print{
- body{background:#fff;font-size:11px}header.top,.no-print,.tabs,.seg,.bar,#back{display:none!important}
- main{padding:0;max-width:none}.sheet,.card{box-shadow:none;border:0;padding:0;margin:0}.tw{max-height:none;overflow:visible;border:0}
- .tb thead th{background:#e8efe9!important;color:#000!important;position:static}.tb th,.tb td{border:1px solid #666!important;padding:2px 4px;font-size:10.5px}
- .bul{border:0;margin:0;padding:0;page-break-after:always;break-after:page;font-size:11.5px}.bul:last-child{page-break-after:auto}
- .card{break-inside:avoid;margin-bottom:8px}table.pt tr{break-inside:avoid}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-
-#authGate{position:fixed;inset:0;z-index:1000;background:#f3f4f6;display:none;align-items:center;justify-content:center;padding:18px}
-#authGate .authCard{width:min(100%,440px);background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 24px #0002}
-#authGate h2{margin:0 0 8px;color:#0b6b3a}#authGate label{display:block;margin:12px 0 4px;font-weight:600}
-#authGate input{width:100%;padding:11px;border:1px solid #d9dde3;border-radius:8px}#authGate button{margin-top:12px}
-#authMsg{margin-top:10px;color:#084d2a;font-size:13px}#cloudUser{font-size:11px;color:#fff;opacity:.9}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+button,.filebtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink);cursor:pointer;display:inline-block}
+button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}button.danger{color:#b91c1c;border-color:#b91c1c}.ghost{background:transparent;font-size:13px}
+.del{border:0;background:transparent;color:#b91c1c;font-size:18px;padding:4px 10px;width:auto}
+label.f{display:block;margin:6px 0}label.f span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.pr{background:#fff;border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 3px #0001}.prh{display:flex;gap:6px}.nm{font-weight:700;flex:1}
+.prg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.prg label{font-size:12px;color:var(--mut)}.prg label input{margin-top:2px}
+.qt{display:flex;gap:4px;margin-top:2px}.qt input{text-align:center;font-weight:700}.qt button{width:44px;font-size:20px;padding:0;font-weight:700}
+.pt{background:#ecfdf5;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center}.pt span{font-size:12px;color:var(--mut)}.pt b{color:var(--g);font-size:17px}
+.li{display:flex;gap:6px;align-items:center;margin:6px 0;background:#fff;padding:8px;border-radius:10px}.li .am{width:130px;text-align:right}.li .u{font-size:12px;color:var(--mut)}
+.tot{position:sticky;bottom:0;background:#1f2a37;color:#fff;border-radius:12px;padding:10px 14px;margin-top:12px}.tot div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.tot b{font-size:17px}
+.mut{color:var(--mut);font-size:13px}.c,.ctr{text-align:center}.msg{margin-top:8px;font-weight:600;color:var(--g)}.clh{display:flex;gap:8px;align-items:center}.clh b{flex:1}
+.sheet{background:#fff;border-radius:12px;padding:12px}table.bt{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px}.bt th,.bt td{border:1px solid #888;padding:3px 6px}.bt th{background:#e8efe9}.bt td.r{text-align:right;white-space:nowrap}.bt tr.tt td{font-weight:700;background:#f3f4f6}.bt small{color:var(--mut);font-weight:400}.sign{display:flex;justify-content:space-around;margin-top:30px}
+.scanbtn{width:100%;padding:13px;font-size:16px}
+#scan{position:fixed;inset:0;z-index:50;background:#000c;overflow:auto;padding:10px}
+#scan .box{max-width:480px;margin:0 auto;background:var(--bg);border-radius:14px;padding:12px}
+#scan .vid{position:relative;border-radius:10px;overflow:hidden;background:#000}#scan video{display:block;width:100%;max-height:42vh;object-fit:cover}
+#scan .vid i{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#f43f5e}
+#scan [hidden]{display:none!important}
+#shits button{display:block;width:100%;text-align:left;margin:4px 0}
+.findbar{position:sticky;z-index:10;background:var(--bg);display:flex;gap:8px;padding:8px 0}
+@page{size:A4;margin:12mm}
+@media print{header.top,.bar,#back{display:none!important}body{background:#fff}main{padding:0;max-width:none}.sheet{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}}
 </style></head><body>
-<div id="authGate"><div class="authCard"><h2>GESTION EFA — Connexion</h2><p>Connectez-vous avec le même compte sur l’ordinateur et le téléphone pour retrouver les mêmes données.</p>
-<label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="votre@email.com">
-<label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mot de passe">
-<div class="bar"><button class="pri" id="authSignIn">Se connecter</button><button id="authSignUp">Créer le compte</button></div><div id="authMsg"></div>
-<p class="mut">Utilisez un compte personnel et un mot de passe fort. Ne partagez jamais votre mot de passe.</p></div></div>
-<header class="top"><button id="back" style="visibility:hidden">◄ Menu</button><b>Gestion EFA · CI au CM2</b><span id="status"></span></header>
-<main id="view"></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const DEFAULT={"classes": {"CI": {"titFR": "MARIAME AMADOU CAMARA", "matFR": "", "gradeFR": "", "titAR": "SALIF SOW", "matAR": "290802005/L", "gradeAR": "MC"}, "CP": {"titFR": "YAYE SOCKNA HANNE", "matFR": "", "gradeFR": "", "titAR": "FATOU SECK", "matAR": "772566/C", "gradeAR": "2° cl., 3° éch"}, "CE1": {"titFR": "OUSMANE FAYE", "matFR": "290803277/P", "gradeFR": "MC", "titAR": "BABACAR NIASSE", "matAR": "30082029/Z", "gradeAR": "MC"}, "CE2": {"titFR": "OUSMANE FAYE", "matFR": "290803277/P", "gradeFR": "MC", "titAR": "BABACAR NIASSE", "matAR": "30082029/Z", "gradeAR": "MC"}, "CM1": {"titFR": "ABASSE NDIONE", "matFR": "756429/C", "gradeFR": "2° cl., 4° éch", "titAR": "FATOU SECK", "matAR": "772566/C", "gradeAR": "2° cl., 3° éch"}, "CM2": {"titFR": "ABASSE NDIONE", "matFR": "756429/C", "gradeFR": "2° cl., 4° éch", "titAR": "SALIF SOW", "matAR": "290802005/L", "gradeAR": "MC"}}, "students": {"CI": [{"prenoms": "Cina Mamadou", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fanta Abdoul", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fanta Tidiane", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Kadiata", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Moctar", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ousmane", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Marieme", "nom": "Camara", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mouna", "nom": "Camara", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou Aliou", "nom": "Dia", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hamdou", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hamet", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Seydou Nourou", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Moussa", "nom": "Diop", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame", "nom": "Diop", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Binta", "nom": "Djigo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatimetou", "nom": "Fall", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mohamed", "nom": "Fall", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alioune", "nom": "Gueye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sleymane Abass", "nom": "Hanne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sleymane Amadou", "nom": "Hanne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Thiapatel", "nom": "Hanne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Adama", "nom": "Ndaw", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hawa", "nom": "Ndaw", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Elhage", "nom": "Ndiaye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame", "nom": "Ndiaye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Sarr", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdou", "nom": "Sarr", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata", "nom": "Sarr", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Djiby", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ifra Samba", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou Oumar", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Adama", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hawa", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Thierno", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Youssouf", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Zoya", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame", "nom": "Sy 1", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame", "nom": "Sy 2", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Samba", "nom": "Thiam", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}], "CP": [{"prenoms": "Khadiatou", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alia Seydo", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Halima", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Djiby", "nom": "Sylla", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Haratou", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Kawine", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Maly", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Samba", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoulaye", "nom": "Camara", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hamoude Aliou", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sedouma", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Coumba", "nom": "Fall", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoul Karime", "nom": "Mbengue", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Haby", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mary", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Boubacar", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Racky", "nom": "Sam", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Binta", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hawa", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Gueye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Harouna Amadou", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ibrahima", "nom": "Diop", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khadidiatou", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hadenahme", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Omar", "nom": "Sao", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aitane", "nom": "Diop", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Coumane Demba", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Soulimane", "nom": "Ndiaye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Boubacar", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Boubacar", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Soukeyman", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Oumou", "nom": "Thiam", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Malick Abdoulaye", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoulaye", "nom": "Diop", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Omar", "nom": "Sylla", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cheikh Ba", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata Aly", "nom": "Dia", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Idrisse", "nom": "San", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Amadou Djibril", "nom": "Hanne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Absa", "nom": "Gueye", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Haby", "nom": "Kidane", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Idhiya", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Thierno Hamdounabi", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}], "CE1": [{"prenoms": "Oumoul", "nom": "Aidara", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissatou K.", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aminata", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Dieynaba B.", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatimata", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mansour", "nom": "Ba", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alieu", "nom": "Ba", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Maimouna", "nom": "Diacko", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Amadou O.", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cheikh O.", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Dieynaba", "nom": "Diallo", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Binta", "nom": "Diallo", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoulaye", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Kadiata", "nom": "Diallo", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alesane", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aminata", "nom": "Diop", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ibrahima", "nom": "Fall", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Thierno", "nom": "Hann", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Hanne", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ramata M.", "nom": "Hanne", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Kadiata", "nom": "Ndiaye", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Modou", "nom": "Niang", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cheikh Omar", "nom": "Sall", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mame Abdou", "nom": "Sall", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Racky", "nom": "Sall", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ibou", "nom": "Sarr", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diawry", "nom": "Sow", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ibrah", "nom": "Sow", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Gamby", "nom": "Sow", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Haby", "nom": "Sow", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alesane S.", "nom": "Sow", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Adama", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aïssa M.", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Amdou", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cheikh", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mody", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mohamed", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khalidou M.", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Siley", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Salek", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hamet", "nom": "Thiam", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame", "nom": "Thiam", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Maimouna", "nom": "Thiam", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sidi", "nom": "Traore", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}], "CE2": [{"prenoms": "Yaye Touti", "nom": "Anne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mariame Amb…", "nom": "Anne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abou Baby", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aly", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Coumba", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatima", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Madina", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Samba", "nom": "Ba", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Moustapha O.", "nom": "Dia", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mouhamed R.", "nom": "Dia", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Harouna", "nom": "Diacho", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Alou Yaya", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatimata", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Diallo", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Trosie", "nom": "Fall", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou Baydi", "nom": "Hanne", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mamadou", "nom": "Hamara", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoulaye", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ab… Tidiane", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hawa", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sy Mbaye", "nom": "Sow", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata Aliou", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aminata", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Djouma", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khadidiatou", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Maimouna", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mounina", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mizna", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ramata", "nom": "Sy", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Faty", "nom": "Thiam", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Omar", "nom": "Thiam", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}], "CM1": [{"prenoms": "Aliou", "nom": "Anne", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aminata Omar", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mai", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata", "nom": "Baba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khadiatou", "nom": "Barry", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatimata", "nom": "Barry", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diome", "nom": "Ba", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diary", "nom": "Diacko", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Thilbo Moussa", "nom": "Diallo", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Baba Aliou", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diawagne Amadou", "nom": "Diallo", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Djiby Moustapha", "nom": "Diallo", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Marieme", "nom": "Diop", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aissata Omar", "nom": "Diop", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sidaly", "nom": "Fall", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abasse", "nom": "Hanne", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Omar", "nom": "San", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Jida", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Raby", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abba Ousmane", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Trouadou", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mouminatou", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khadidiatou", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aicha Hamet", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Maloume", "nom": "Sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Abdoulaye Maoloudou", "nom": "Sy", "sexe": "G", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Faty Siley", "nom": "Ba", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ndeye Abdoulaye", "nom": "BOYE", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diemé Samba", "nom": "Sow", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Neya", "nom": "sy", "sexe": "F", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}], "CM2": [{"prenoms": "Fatimata Amadou", "nom": "ANNE", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Polèle", "nom": "ANNE", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hadiaratou", "nom": "BA", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Koudedjo", "nom": "BA", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Siradji", "nom": "BA", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Ousmane", "nom": "DIA", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Kadata", "nom": "DIACKO", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aboubakr", "nom": "DIALLO", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Aïssata M.", "nom": "DIALLO", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Diarry", "nom": "DIALLO", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Hawa", "nom": "DIALLO", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cheikh T.", "nom": "DIOP", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Fatimata", "nom": "DOUKOURÉ", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mohamed", "nom": "GUISSÉ", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Cira E.", "nom": "SOW", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Mah", "nom": "SOW", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Penda O.", "nom": "SY", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Sidji", "nom": "SY", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}, {"prenoms": "Khady", "nom": "THIAM", "sexe": "", "entree": "", "naissance": "", "lieu": "", "scolarite": "", "doubles": "", "matricule": "", "pere": "", "telPere": "", "mere": "", "telMere": ""}]}, "school": {"inspAcad": "INSPECTION D'ACADÉMIE DE PODOR", "ief": "INSPECTION DE L'ÉDUCATION ET DE LA FORMATION DE PODOR", "ecole": "DAARA MODERNE ALPHA DAOUDA DIA GUEDE", "district": "PODOR", "annee": "2026/2027", "directeur": "AMADOU IDY ANNE"}, "bareme": {"LCR": [20, 20, 20, 20, 10, 10], "LCC": [20, 20, 20, 20, 10, 10], "MR": [20, 20, 20, 20, 40, 40], "MC": [20, 20, 20, 20, 60, 60], "EDDR": [null, null, null, null, null, null], "EDDC": [null, null, null, null, null, null], "DMR": [10, 10, 10, 10, 24, 24], "DMC": [10, 10, 10, 10, 16, 16], "ART": [10, 10, 10, 10, 10, 10], "ERR": [20, 20, 20, 20, 24, 24], "ERC": [20, 20, 20, 20, 16, 16], "LCARR": [20, 20, 20, 20, 30, 30], "LCARC": [20, 20, 20, 20, 60, 60]}, "passage": 5, "seuil": 0.5, "mentions": [[0, "Insuffisant", "عمل غير كاف"], [5, "Passable", "عمل مقبول"], [6, "Assez bien", "عمل لا بأس به"], [7, "Bien", "عمل جيد"], [8, "Très bien", "عمل جيد جدا"], [9, "Excellent", "عمل ممتاز"]]};
-/* ===== CŒUR : calculs identiques au classeur Excel + import .xlsx ===== */
-const CLASSES = ['CI', 'CP', 'CE1', 'CE2', 'CM1', 'CM2'];
-const FIELDS = ['LCR', 'LCC', 'MR', 'MC', 'EDDR', 'EDDC', 'DMR', 'DMC', 'ART', 'ERR', 'ERC', 'LCARR', 'LCARC'];
-const FIELD_LABEL = {
-  LCR: 'Langue & Communication — Ressources', LCC: 'Langue & Communication — Compétence',
-  MR: 'Mathématiques — Ressources', MC: 'Mathématiques — Compétence',
-  EDDR: 'Développement durable — Ressources', EDDC: 'Développement durable — Compétence',
-  DMR: 'Découverte du monde — Ressources', DMC: 'Découverte du monde — Compétence',
-  ART: 'Éducation artistique',
-  ERR: 'Éducation religieuse — Ressources', ERC: 'Éducation religieuse — Compétence',
-  LCARR: 'Langue arabe — Ressources', LCARC: 'Langue arabe — Compétence'
-};
-const FIELD_SHORT = {
-  LCR: 'LC (R)', LCC: 'LC (C)', MR: 'Maths (R)', MC: 'Maths (C)', EDDR: 'EDD (R)', EDDC: 'EDD (C)',
-  DMR: 'DM (R)', DMC: 'DM (C)', ART: 'Art', ERR: 'ER (R)', ERC: 'ER (C)', LCARR: 'LC AR (R)', LCARC: 'LC AR (C)'
-};
-const FR_IDX = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-const AR_IDX = [9, 10, 11, 12];
-const DOMAINS = {
-  LC: [0, 1], Maths: [2, 3], ESVS: [4, 5, 6, 7], ER: [9, 10], LCAR: [11, 12]
-};
+<header class="top"><button id="back" style="visibility:hidden">◄ Accueil</button><b>Inventaire du magasin</b><span id="status"></span></header><main id="view"></main><script>
+const KEY='inventaire_magasin_v1';
+/* Liste des produits [nom, prix unitaire] issue de l'inventaire d'octobre 2026 */
+const CATALOGUE=[["Dolly Joy",null],["Jus Casamance 0,1",null],["Dark blue",500],["Red Bull",750],["Sprite",633.33],["Petits pois",null],["Arôme 3 ...",null],["Mayonnaise Jadida 920ml 92 ml",2000],["Fosters",170],["Mayonnaise Adja 500 ml",null],["Mayonnaise Jadida 250 ml",708.38],["Moutarde Reine 850 g",1500],["Moutarde Reine 370 g",666.67],["Moutarde ... Extra boîte 1 kg",null],["Moutarde Chef Adja 1 kg",900],["Moutarde Chef Adja 350 g",450],["Algérienne Bonna 250 ml",1041.66],["Piment au miel rouge 200 g",null],["Panzani Pasta 250 g",1000],["Niokham 300 ml",875],["Niokham 725 ml",1541.67],["Vermicelle chinois 250 g",480],["! 10 cm",null],["Galettes de riz 22 cm",784.09],["Feuilles poireaux Avril 850 ml",null],["Feuilles Avril 400 g",null],["Haricots blancs 800 g",1385.9],["Lentilles 500 g",916.67],["Moutarde Gold Taste Real 510 g",null],["Haricot California 500 g",833.33],["Haricot rouge 250 g",989],["Haricots blancs 400 g",833.33],["Haricots blancs boîte",null],["Macédoine Avril 400 g",898.28],["Macédoine Avril 800 g",1462.92],["champignon la conserite 400 g",729.16],["Couscous kayna 1 kg",916.67],["Vermicelle kayna 500 g",625],["Spaghetti Amité 500 g",362.5],["Spaghetti Mutla. 500 g",362.5],["Spaghetti Panda 500 g",362.5],["Noodles Lido Beef 65 g",null],["Crevettes Bich Chi 100 g",200],["Tipiak Feuille... farine 250 g",null],["Lasagnes Netto 500 g",1150],["Lasagnes Barilla 500 g",1150],["Vinaigre Adja 1 L",425],["Vinaigre blanc 25 cl",188],["Vinaigre Adja blanc 1 L",450],["Vinaigre Chantol 1 L",700],["Moutarde Real Gold Taste 250 g",null],["Moutarde Real Gold Taste 500 g",null],["Moutarde Real Gold Taste 380 g",null],["Moutarde Kadi 1 L",1583.33],["Moutarde Kadi 370 ml",716.66],["Moutarde Bonna 370 ml",1000],["Moutarde Bonna 1 L",2083.33],["Moutarde Bonna de Dijon 370 g",1000],["Mayonnaise Calvé 450ml 400 ml",1250],["Mayonnaise kadi 400 ml",1200],["Mayonnaise yousra.",1266.66],["Calvé 500 ml",729.17],["Mayonnaise Real 320g 320 g",null],["Mayonnaise Real420g 420 g",null],["Mayonnaise Real 135g 135 g",null],["corne poulet gm GM",562.5],["canette gazeux",281.5],["x plus",187.5],["corne bœuf sara",541.66],["Corn GM GM",541.66],["Corn Pm PN",395.83],["Thon Tontin",2000],["Thon Attum",null],["Thon Listao entier",null],["Pinthon",1208.33],["Sardine",270],["saucisson bambey200g 200 g",null],["Bonna Ketchup 2 kg",1014.66],["Ketchup 500ml",600],["lasagne divela",1550],["nido 16g 16 g",105],["madilait 5kg 5 kg",12500],["Madilait 10kg",23000],["maxwell house verre moy",null],["Gants",1700],["alluminum 200 200",null],["papier cuisson",null],["alluminum 630g 680...?",null],["Alluminium pm 255x30 25 x 30",null],["Alluminium super pack",4833],["Film 300 mm 300 mm",null],["Film 300 m 300 m",4166.67],["alluminium 450mm 450 mm",4666.67],["Balance électronique 8 m",2500],["Charlotte",2200],["BCC 3PM",null],["BCC 3 GM",null],["BCC MOY",null],["Farine 33 kg",null],["BCA A3",null],["Moule M SIL",null],["Moule silicone cake",null],["1234",null],["Moule 8 trous",null],["Lait 30 kg",null],["Brougal",null],["NOEUD...",null],["DECORATION",null],["NŒUD PM",null],["Moule MF133522",null],["Ensemble moule P / EM P P...",4500],["Jeux de lumière",1000],["Jeux lumière GM GM",1500],["moule cœur 12 mcc 20 cm",1900],["EMTG7",null],["MC3M",1100],["mc4g",1250],["mcre",900],["mc12",1250],["Planche",2000],["Rouleaux pâté GM GM",1200],["FB 30",null],["PB 20",null],["Pâte plastique 50 ml",null],["Passoa ...",null],["Pâte ...",null],["Cacao 25,5 kg",6000],["Passoa cocktail",916.67],["Passoa orange",900],["Viande arrièr(e)",4200],["Viande avant",4750],["genoise",2050],["coco rape",1520],["Dolima 1 L",1190],["Dolima 250 g",215],["Dolima 500 g",425],["Épice nattan",1300],["thiacry dolima",425],["Crème fraîche",null],["Hot-dog saucisse",604.16],["Mozzarella",5000],["Beurre Bocage",825.46],["Canette gazeuse",281.25],["Hot-dog",null],["Dark bleu",500],["Nem",1150],["hot dog poulet lasita",604.16],["Fromage râpé",5200],["Chocolat goutte",null],["Presse-bouteille",216.67],["moutarde kadi",null],["Pop corn",null],["riz jasmil",null],["sac a cadeau",null],["creme a froid",null],["napage gm",null],["napage pm",null],["alluminium",null],["eau fontaine",null],["dolima 100f",70],["choco pepi",4000],["dolima 5l",5200],["attieke 250g",650],["beignet crevette",1800],["blanc de poulet",null],["attieke gm",1300],["Jambon",4277.67],["pate feuilletage",1000],["eau bouteille",null],["kirene 0,5",183.33],["mossal araw",600],["kirene 1,5",241.67],["Jambon 125 g",594.8],["Via",175],["Cannette pressea",287.5],["Beurre sofia",1380.6],["beurre president",2267.35],["Fromage",null],["beurre Mate",5250],["Beurre jana",703.57],["beurre village",762.5],["Emmental français 200 g",1100],["Beurre paysan 125 g",137.8],["Crème purotos",2500],["Choco gouttes",4000],["Helior",4000],["creme president",5220],["cremio",2400],["Couscous",null],["Beurre feuilletage",2761.2],["Chocolat blanc",4800],["Chocolat blond",4800],["Chocolat noir",4800],["Chocolat au lait",7599.6],["Sucre/chocolat cheddar",null],["diana",83.33],["vitala",525],["Président micro",137.8],["Cheddar PM",1752.3],["Cheddar bari yaourt",null],["Vermicelle chocolat",6500],["Saucisson dara",1750],["Fromage emmental",5700],["frite confus",2800],["dally",83.33],["armana",null],["Hot-dog poulet …",604.16],["Mugels doux",null],["Merguez blanche",1506.6],["Springle 30 cm",2500],["Springle 25 cm",1106.7],["Mozzarella 2,3",5000],["frite 1kg",1250],["Mozzarella 2,5",5000],["Steak hamburgr",2604],["Pâte pizza",1650],["pilon",null],["Président salé",2391],["Ailes",null],["Foie",1300],["Poulé(s)",2600],["Crème salée",null],["Pain arabe",1100],["Crème Negele",null],["Spaghetti Nutella 02 500 g",null],["spaghetty 200g",null],["Flacon vanille",null],["pringles",null],["Kirem 0,5",null],["Kirem 1,5",null],["Mouchoir/produit",null],["Sana 1,5",null],["Multi 4/4",null],["Sel",null],["Olives noires dénoyautées",null],["Olives noires 720",null],["Sauce Burger",null],["oignon",null],["Pizza 24",null],["pizza N°33",null],["pizza n°26",null],["pomme de terre",null],["huile 1l",null],["mouchoir 18",null],["Tortilla 25 cm",null],["Madar 250 ml",null],["Farine pâtissière",null],["Génisse",null],["saucisse on dara poulet",null],["Œuf",null],["dinde poulet",null],["dindeboeuf",null],["Crème pâtisserie",null],["Saucisson Nafi bœuf 500 g",null],["S. Nafii poulet 50 g",null],["S. Nafi poulet 1 kg",null],["dinde poulet 250 g",null],["Tortilla 30 cm",null],["Muggle sucrée",null],["Truffes",null],["Muggle salée",null],["Mozza arriere",null],["alana arriere",null],["Saucisse poulet",null],["Beurre feuilletage paratos",null],["Beurre feuilletage Sofia",null],["Frite golden",null],["Crème sucrée Daille",null],["Président Normal",null],["barquette lyaise",null],["detergent 1l",null],["poudre à recurer750 g",null],["Eau de Javel Madar",null],["Madar 210 PM",null],["Madar 400 g",null],["OMO Savon 500 g",null],["Rose Azur (Plaisir) FP250",null],["FP 200",null],["feuille vert",null],["Bourgie Pm",null],["perle argenté 250g",null],["perle argenté",null],["Fondant blanc",null],["Miroir neutre",null],["Napa 500 g",null],["Napa 1 kg",null],["Miroir chocolat",null],["perle dorée",null],["perleparrot",null],["perle parrot",null],["perle pouet",null],["Colorant 50 g marron",null],["perle pariot",null],["Balauche",null],["Moule cake 2 cales/canaux",null],["Fouette électronique",null],["Moule pâtisserie rond",null],["Machine tacos",null],["Sucre pesé",null],["Sac poubelle 30 L",null],["Mouchoirs Lys (auto)",null],["Mouchoirs HBG",null],["Mouchoirs Gardena/Tissus",null],["Mouchoirs chinois",null],["Cuillère à fêté",null],["Papiers toilettes",null],["Mouchoirs Lucar 4 cm",null],["Mouchoirs Lilas",null],["Pot mesure PM",null],["Libart mouchoirs",null],["Pot mesure GH",null],["Barquette 2 kg",null],["Barquette 1 kg",null],["Barquette 2 compartiments PM",null],["Barquette soupe",null],["Mayonnaise Wilco 500 ml",null],["Ketchup 340 g",null],["Olives noires dénoyautées 3 kg",null],["Sauce pizza Jorda, Poule spéciale",null],["Sauce pizza Mutti 5 kg",null],["Chewing-gum Savia/Musticœurs 133 g",null],["Pâte ovales",null],["Pâte ovale Gm",null],["Barquette 10 kg",null],["Pot à sauce",null],["Sac poubelle 130 L",null],["Pot épice",null],["Sac poubelle 100 L",null],["Sac poubelle 50 L",null],["loyaltine feuilletage",null],["Miroir blanc 3 kg",null],["Miroir chocolat 8 kg",null],["Miroir neutre 16 kg",null],["Support 21",null],["Vermicelle chinois (500g",null],["dossettes ket chup",null],["Semelle 26",null],["Pinton",null],["Chocopain 500",null],["Support 28",null],["Vermicelle Kayna",null],["Support 30",null],["plat traiteur",null],["Moutarde Pathial pm",null],["Américain",null],["Corn flakes Everyday 470 g",null],["Sandwich",null],["Ananas haché",null],["Purée",null],["Support N°1",null],["Papier toilette",null],["Cacao",null],["Crème A fond",null],["Crème à chaud",null],["Sirop duval menthe",null],["Sirop grenadine",null],["Sucre aromatisé",null],["Boite Pizza 20",null],["Sucre",null],["Mouchoir liss",null],["Support Gateau",null],["Boite 14",null],["Gobelet café",null],["Gobelet 6",null],["Pois sauce",null],["boite traiteur",null],["Sac emporté Gm+12:15",null],["Champignon 800 g",null],["Champignon 400",null],["Moutarde 5 kg",null],["Moutarde Chef Aida",null],["Spaghetti",null],["Mayonnaise Chef Aida",null],["Support 20",null],["Sac emporté PN",null],["S FRITES",null],["Sfrite 50",null],["Boite 18",null],["Goulot pop corn",null],["Boite N°16",null],["Éponge double face",null],["Tampon vert",null],["Lave-main",null],["La vitre",null],["lavitre armonia",null],["nettoyage articles",null],["deodorant vidal",null],["mon savon",null],["savon detol",null],["brosse a dent",null],["fanico pm",null],["boite 32",null],["Persavon",null],["Savon luxe",null],["sensodyme",null],["Signal intégral",null],["Signal white",null],["Signal herbal",null],["Signal charbon",null],["Colgate maxi",null],["25/11/13",null],["Ver 10",null],["chrismas",null],["Ver 12",null],["Lot bag",null],["moule romequin",null],["Ver 20",null],["Nice Party (Tappo)",null],["Rose azur",null],["Ballon 100",null],["boite 28",null],["Caissette 8",null],["boite25",null],["bnumero",null],["boite 22",null],["Caissette N°10",null],["boite 20",null],["Agitator",null],["Gélatine",null],["Ruban",null],["curedent",null],["Vinaigre 1 L",null],["Adja …",null],["Algérienne (8)",null],["boite traiteur PM",null],["Sauce pronto",null],["Petit pois Avril PM",null],["boite22",null],["bridel 1l",null],["Couscous Kayna",null],["Ketchup 5 L",null],["Spaghetti 250 g",null],["Raisin",null],["Confiture datte",null],["Ail",null],["Huile siniore",null],["Champignon 820 g",null],["Mais avril 820 g",null],["Huile 20 L",null],["Petit pois avril 820 g",null],["Macédoine",null],["barquette 500g",null],["napage",null],["signal integral",null],["colgate",null],["Saucisse canide",null],["signal fibre protecteur",null],["S1000 (P10)",null],["Goulet 100",null],["lettre",null],["SB 2000",null],["SC cadeau",null],["Papier pain",null],["Papier chawrama",null],["Poche à dentelle",null],["Semelle rectangle",null],["corne boeuf-sala",null],["boite traiteur moyen",null],["Sachet croissant",null],["Croissant N°5",null],["Sac sandwich",null],["Baguette liaise 500 g",null],["Sachet croissant N°6 (10)",null],["Sachet croissant 101",null],["Sachet croissant 103",null],["boite32",null],["Bourge chiffres N°3",null],["Colorant vert 30 g",null],["Colorant bleu 30 g",null],["Colorant bleu foncé 30 g",null],["Colorant jaune 30 g",null],["Arôme 3 fruits",null],["Colorant alimentaire jaune",null],["Colorant alimentaire rouge",null],["Colorant alimentaire blanc",null],["Colorant alimentaire vert",null],["Chevrette 40",null],["Colorant orange",null],["Colorant rose",null],["Chevrette 32",null],["Colorant bleu",null],["Colorant mauve",null],["Arôme feuille citronnée",null],["Arôme Strawberry",null],["Chevrette 24",null],["Chevrette 28",null],["Arôme vanille 1 L les …",null],["Colorant jaune 1 L les …",null],["Colorant liquide bleu 1 L",null],["Chevrette",null],["Topping chocolate 1 kg",null],["Chevrette bras 40",null],["Chevrette 28 carré",null],["Chevrette 24 carré",null],["Chevrette 22 carré",null],["Plateau hauteur rond",null],["Chevrette 20 rond",null],["Chevrette 22 rond",null],["Chevrette 24 rond",null],["Chevrette 28 rond",null],["Chevrette 26 rond",null],["Chevrette 25 rond",null],["Chevrette 18 rond",null],["Chevrette 21 rond",null],["Nickman PM",null],["Nickman 6M/L",null],["Beurre Sofrica 500 g",null],["Moutarde 350 g",null],["Olives vertes dénoyautées 800 g",null],["Olive pesto dénoyautée",null],["Sel iodé La Bonne Mou… 2 kg",null],["Tabasco / sauce … 750 g",null],["Tabasco … 400 g",null],["Petits pois 400 g Extra Très Fins",null],["Petits pois … Garden Peas 850 ml",null],["Petits pois 400 g Extra Fins",null],["Petits pois Avril Très Fins 800 g",null],["Petits pois Mungo Extra Fin 500 g",null],["Mayonnaise Real Gold Taste 435 g",null],["Purée tomate … 500 g Passata",null],["Sauce tomate … 300 ml",null],["Tomate Big Four biar 2 kg",null],["Tomate Petit BL 2000 g",null],["Tomate Petit BL 400 g",null],["Pesto Rose tomate 400 g",null],["Tomate Big Four blanc 400 g",null],["Big Four blanc tomate 800 g",null],["Tomate Mutti 400 g",null],["Pizza sauce Mutti 210 g",null],["Pizza sauce Mutti 800 g",null],["cuillère lakh",null],["Fourchette",null],["Cuillère glace",null],["Brochette Pm",null],["Cuillère jet Pm",null],["Corn flakes Everyday",null],["Corn flakes Honey",null],["Corn flakes 3T5-ER",null],["Corn flakes Sunny Choco",null],["Corn flakes CBM",null],["Corn flakes Choco Shell",null],["Chocolat flakes",null],["Choco Foodty (CF)",null],["Corn flakes Poppin",null],["Twice",null],["Phosphorure",null],["nitribon",null],["Pet forlis",null],["Max Pizza",null],["Lalo pistachios",null],["Bello bar",null],["Almonds",null],["Melolat",null],["Sun Vanilla Flower",null],["Bonbon Ice",null],["Salade de fruit EV",null],["Salade de fruit Pya...",null],["Flower",null],["Salade fruit Pya... Pm",null],["Ananas M...?",null],["Ananas Saly",null],["Baddy",null],["Café Ludo PN",null],["Café Ludo GN",null],["Café Ludo Boy",null],["Nescafé GN",null],["Nescafé Boy",null],["Nescafé PN",null],["Café Resto PN",null],["Café Resto GN",null],["Kangoo PN",null],["Kangoo Boy",null],["Chicorée café",null],["Nescafé (Nes)",null],["Café Evenment",null],["Café ...",null]];
+const catProd=()=>CATALOGUE.map(c=>({id:uid(),nom:c[0],achat:c[1]==null?'':c[1],vente:'',qte:''}));
+let S=null;
+const $=(s,e)=>(e||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:0};
+const isN=v=>typeof v==='number'&&isFinite(v);
+function money(x){const r=Math.round((x||0)*100)/100;const neg=r<0;const [a,b]=Math.abs(r).toFixed(2).split('.');const t=a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return (neg?'−':'')+t+(b==='00'?'':','+b)}
+const cur=()=>' '+(S.devise||'FCFA');
+const M=x=>money(x)+cur();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
 
-const r2 = x => Math.round(x * 100 + 1e-9) / 100;
-const isNum = v => typeof v === 'number' && isFinite(v);
+function def(){return{magasin:'Mon magasin',devise:'FCFA',val:'achat',fonds:0,fondsNote:'Capital de départ',
+ produits:catProd(),cat:1,liquidite:[{id:uid(),nom:'Caisse',montant:0},{id:uid(),nom:'Banque',montant:0},{id:uid(),nom:'Mobile money (Wave / Orange Money)',montant:0}],
+ clients:[],fournisseurs:[],historique:[]}}
+function load(){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}
+ if(r){try{S=JSON.parse(r)}catch(e){}}if(!S)S=def();
+ if(!S.cat){S.cat=1;if(!S.produits.length)S.produits=catProd()}}
+let st=null;function save(){clearTimeout(st);setS('…');st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));setS('Enregistré')}catch(e){setS('Non enregistré')}},250)}
+function setS(t){const e=$('#status');if(e)e.textContent=t}
 
-function emptyNotes() { return [0, 1, 2].map(() => FIELDS.map(() => null)); }
+/* ===== Calculs ===== */
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function pu(p){return S.val==='vente'?num(p.vente):num(p.achat)}
+function calc(){
+ const marchandises=sum(S.produits,p=>pu(p)*num(p.qte));
+ const venteTot=sum(S.produits,p=>num(p.vente)*num(p.qte)), achatTot=sum(S.produits,p=>num(p.achat)*num(p.qte));
+ const liquidite=sum(S.liquidite,x=>num(x.montant)), clients=sum(S.clients,x=>num(x.montant)), fournisseurs=sum(S.fournisseurs,x=>num(x.montant));
+ const avoirGlobal=marchandises+liquidite+clients, avoirReel=avoirGlobal-fournisseurs, fonds=num(S.fonds), benefice=avoirReel-fonds;
+ return{marchandises,liquidite,clients,avoirGlobal,fournisseurs,avoirReel,fonds,benefice,venteTot,achatTot,marge:venteTot-achatTot,
+  nbProduits:S.produits.filter(p=>p.nom).length,nbArticles:sum(S.produits,p=>num(p.qte))}}
 
-function baremeOf(state, cls) {
-  const ci = CLASSES.indexOf(cls);
-  return FIELDS.map(f => {
-    const v = state.bareme[f] ? state.bareme[f][ci] : null;
-    return isNum(v) && v > 0 ? v : null;
-  });
-}
+/* ===== Routeur ===== */
+const R={};
+function render(){const [,pg,a]=(location.hash||'#/home').split('/');let v=$('#view');const nv=v.cloneNode(false);v.replaceWith(nv);v=nv;window.scrollTo(0,0);
+ document.body.dataset.pg=pg||'home';$('#back').style.visibility=(pg&&pg!=='home')?'visible':'hidden';(R[pg]||R.home)(v,a)}
+window.addEventListener('hashchange',render);
+const head=(t,s)=>`<div class="ph"><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div>`;
 
-function fullName(s) { return ((s.prenoms || '') + ' ' + (s.nom || '')).trim(); }
+/* ===== Tableau de bord ===== */
+function kpis(c){return[
+ ['Marchandises total','marchandises',c.marchandises,'Σ quantité × prix unitaire ('+(S.val==='vente'?'prix de vente':"prix d'achat")+')','#0e7490','#/produits'],
+ ['Liquidité','liquidite',c.liquidite,'Caisse + banque + mobile money','#0b6b3a','#/liquidite'],
+ ['Clients','clients',c.clients,'Ce que les clients vous doivent','#6d28d9','#/clients'],
+ ['Avoir global','avoirGlobal',c.avoirGlobal,'Marchandises + liquidité + clients','#1f2a37',''],
+ ['Fournisseurs','fournisseurs',c.fournisseurs,'Ce que vous devez aux fournisseurs','#b45309','#/fournisseurs'],
+ ['Avoir réel','avoirReel',c.avoirReel,'Avoir global − fournisseurs','#1f2a37',''],
+ ['Fonds','fonds',c.fonds,'Capital de départ','#6b7280','#/fonds'],
+ ['Bénéfice global','benefice',c.benefice,'Avoir réel − fonds',c.benefice>=0?'#0b6b3a':'#b91c1c','']]}
+R.home=v=>{const c=calc();
+ v.innerHTML=`<div class="hero"><small>INVENTAIRE</small><h1>${esc(S.magasin)}</h1><p>${c.nbProduits} produits · ${money(c.nbArticles)} articles comptés</p></div>
+ <div class="kp">${kpis(c).map(k=>`<${k[5]?'a href="'+k[5]+'"':'div'} class="k ${k[1]==='benefice'?'big':''}" style="--c:${k[4]}"><span>${k[0]}</span><b>${M(k[2])}</b><small>${k[3]}</small></${k[5]?'a':'div'}>`).join('')}</div>
+ <div class="sec">Menu</div><div class="grid3">
+ <a class="btn" style="background:#0e7490" href="#/produits"><span class="ic">📦</span>Comptage des produits</a>
+ <a class="btn" style="background:#0b6b3a" href="#/liquidite"><span class="ic">💵</span>Liquidité</a>
+ <a class="btn" style="background:#6d28d9" href="#/clients"><span class="ic">🧑‍🤝‍🧑</span>Clients</a>
+ <a class="btn" style="background:#b45309" href="#/fournisseurs"><span class="ic">🚚</span>Fournisseurs</a>
+ <a class="btn" style="background:#6b7280" href="#/fonds"><span class="ic">🏦</span>Fonds</a>
+ <a class="btn" style="background:#1f2a37" href="#/synthese"><span class="ic">🧾</span>Synthèse / Imprimer</a>
+ <a class="btn" style="background:#be123c" href="#/historique"><span class="ic">🕘</span>Historique</a>
+ <a class="btn" style="background:#475569" href="#/params"><span class="ic">⚙️</span>Paramètres</a></div>`};
 
-function sumIdx(v, idx) {
-  let n = 0, t = 0;
-  idx.forEach(i => { if (isNum(v[i])) { n++; t += v[i]; } });
-  return n ? t : null;
+/* ===== Scan des codes-barres ===== */
+const normCode=c=>{const s=String(c||'').replace(/\s/g,'');return /^0\d{12}$/.test(s)?s.slice(1):s};
+const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const byCode=c=>S.produits.find(p=>p.code&&normCode(p.code)===c);
+let closeScan=null;
+async function openScanner(onChange,firstCode){
+ if(closeScan)closeScan();
+ const el=document.createElement('div');el.id='scan';
+ el.innerHTML=`<div class="box"><div class="bar"><b style="flex:1">Scanner un produit</b><button id="sx">Terminer</button></div>
+  <div id="scam"><label class="f"><span>Produit sans code-barres ? Cherchez-le par son nom</span><input id="sname" placeholder="🔍 Nom du produit…" autocomplete="off"></label><div id="shits"></div><div class="vid" id="svid" hidden><video playsinline muted></video><i></i></div>
+  <p class="mut" id="sinfo">Ouverture de la caméra…</p>
+  <label class="filebtn">📸 Prendre une photo du code<input type="file" id="sph" accept="image/*" capture="environment" hidden></label>
+  <div class="bar"><input id="scode" inputmode="numeric" placeholder="Ou tapez le code-barres" style="flex:1;width:auto"><button id="sok">OK</button></div></div>
+  <div id="sres" hidden></div><div class="msg" id="smsg"></div></div>`;
+ document.body.appendChild(el);
+ const q=s=>el.querySelector(s),video=q('video');
+ let stream=null,timer=null,busy=false,closed=false,detector=null,code='',sel=null;
+ const info=t=>{q('#sinfo').textContent=t};
+ closeScan=()=>{closed=true;clearTimeout(timer);if(stream)stream.getTracks().forEach(t=>t.stop());el.remove();closeScan=null};
+ const found=raw=>{const c=normCode(raw);if(!c||busy)return;busy=true;code=c;if(navigator.vibrate)navigator.vibrate(80);
+  sel=null;q('#scam').hidden=true;q('#smsg').textContent='';show(byCode(c))};
+ const pick=(p,nom)=>{busy=true;code='';sel=p;q('#scam').hidden=true;q('#smsg').textContent='';show(p,nom)};
+ const search=()=>{const raw=q('#sname').value.trim(),f=nameKey(raw);const L=f?S.produits.filter(p=>p.nom&&nameKey(p.nom).includes(f)):[];
+  q('#shits').innerHTML=f?L.slice(0,8).map(p=>`<button data-pick="${p.id}">${esc(p.nom)}</button>`).join('')+(L.some(p=>nameKey(p.nom)===f)?'':`<button data-new="1">+ Nouveau produit « ${esc(raw)} »</button>`):''};
+ q('#sname').oninput=search;
+ const fld=(id,label,val,extra)=>`<label class="f"><span>${label}</span><input id="${id}" value="${esc(val==null?'':val)}" ${extra||'inputmode="decimal"'}></label>`;
+ function show(p,nom){const r=q('#sres');r.hidden=false;
+  r.innerHTML=`<div class="card"><p class="mut">${code?'Code-barres : <b>'+esc(code)+'</b>':'Produit sans code-barres'}</p>`+
+  (p?`<h3>${esc(p.nom||'(sans nom)')}</h3><p class="mut">Quantité déjà comptée : ${money(num(p.qte))}</p>`
+    :`<h3>${code?'Nouveau code-barres':'Nouveau produit'}</h3>${fld('snom','Nom du produit (choisissez dans la liste s\'il existe déjà)',nom||'','list="snoms" autocomplete="off"')}
+      <datalist id="snoms">${S.produits.filter(x=>x.nom&&!x.code).map(x=>`<option value="${esc(x.nom)}">`).join('')}</datalist>`)+
+  fld('sachat',"Prix d'achat",p?p.achat:'')+fld('svente','Prix de vente',p?p.vente:'')+fld('sqte','Quantité à ajouter',1)+
+  `<div class="bar"><button class="pri" id="ssave" style="flex:1">Enregistrer</button><button id="sskip">Annuler</button></div></div>`;
+  const n=q('#snom');
+  if(!n){q('#sqte').select()}else{n.focus();n.oninput=()=>{const x=S.produits.find(y=>!y.code&&nameKey(y.nom)===nameKey(n.value));if(x){q('#sachat').value=x.achat==null?'':x.achat;q('#svente').value=x.vente==null?'':x.vente}}}}
+ function resume(){busy=false;code='';sel=null;q('#sname').value='';q('#shits').innerHTML='';q('#sres').hidden=true;q('#scam').hidden=false;q('#scode').value=''}
+ function commit(){let p=sel||byCode(code);const n=q('#snom');
+  if(!p){const nom=n.value.trim();if(!nom){q('#smsg').textContent='Saisissez le nom du produit.';n.focus();return}
+   p=S.produits.find(x=>(!code||!x.code)&&nameKey(x.nom)===nameKey(nom));
+   if(!p){p={id:uid(),nom,achat:'',vente:'',qte:''};S.produits.unshift(p)}
+   if(code)p.code=code}
+  p.achat=q('#sachat').value.trim();p.vente=q('#svente').value.trim();
+  p.qte=Math.round((num(p.qte)+num(q('#sqte').value))*1000)/1000;
+  save();onChange();resume();q('#smsg').textContent='✓ '+p.nom+' : quantité '+money(p.qte)}
+ el.onclick=e=>{const i=e.target.id;if(i==='sx')closeScan();if(i==='sok')found(q('#scode').value);if(i==='ssave')commit();if(i==='sskip')resume();
+  const h=e.target.dataset.pick;if(h)pick(S.produits.find(p=>p.id===h));if(e.target.dataset.new)pick(null,q('#sname').value.trim())};
+ el.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();if(e.target.id==='scode')found(e.target.value);else if(!q('#sres').hidden&&e.target.tagName==='INPUT')commit()};
+ q('#sph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!detector){q('#smsg').textContent='Ce navigateur ne sait pas lire les codes-barres : tapez le numéro.';return}
+  try{const r=await detector.detect(await createImageBitmap(f));if(r.length)found(r[0].rawValue);else q('#smsg').textContent='Aucun code lu. Reprenez la photo de plus près, bien éclairée.'}
+  catch(x){q('#smsg').textContent='Photo illisible. Réessayez ou tapez le numéro.'}};
+ if(firstCode)found(firstCode);
+ try{if('BarcodeDetector' in window){const ok=await BarcodeDetector.getSupportedFormats();
+   const f=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf'].filter(x=>ok.includes(x));if(f.length)detector=new BarcodeDetector({formats:f})}}catch(x){}
+ if(closed)return;
+ if(!detector){info('Lecture automatique indisponible sur ce navigateur (utilisez Chrome sur Android). Tapez le numéro ou utilisez une douchette.');q('.filebtn').hidden=true;return}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});
+  if(closed){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;video.srcObject=s;q('#svid').hidden=false;await video.play();info('Placez le code-barres sur la ligne rouge.')}
+ catch(x){if(!closed)info("Caméra indisponible : autorisez-la dans le navigateur, ou prenez une photo du code.");return}
+ const loop=async()=>{if(closed)return;if(!busy&&!q('#sname').value&&video.readyState>=2){try{const r=await detector.detect(video);if(!closed&&r.length)found(r[0].rawValue)}catch(x){}}timer=setTimeout(loop,200)};
+ loop();
 }
-function sumBar(b, idx) { return idx.reduce((a, i) => a + (b[i] || 0), 0); }
+window.addEventListener('hashchange',()=>{if(closeScan)closeScan()});
 
-function rankOf(values) {
-  return values.map(x => isNum(x) ? 1 + values.filter(y => isNum(y) && y > x).length : null);
-}
-
-/* Calcul d'un trimestre pour une classe. Retourne un tableau aligné sur state.students[cls]. */
-function calcTrim(state, cls, t) {
-  const list = state.students[cls] || [];
-  const b = baremeOf(state, cls);
-  const maxFR = sumBar(b, FR_IDX), maxAR = sumBar(b, AR_IDX);
-  const rows = list.map(s => {
-    const named = fullName(s) !== '';
-    const v = (s.notes && s.notes[t - 1]) ? s.notes[t - 1] : FIELDS.map(() => null);
-    const row = { s, named, v, dom: {} };
-    if (!named) return row;
-    for (const k in DOMAINS) row.dom[k] = sumIdx(v, DOMAINS[k]);
-    row.totFR = sumIdx(v, FR_IDX);
-    row.totAR = sumIdx(v, AR_IDX);
-    row.moyFR = (isNum(row.totFR) && maxFR > 0) ? r2(row.totFR / maxFR * 10) : null;
-    row.moyAR = (isNum(row.totAR) && maxAR > 0) ? r2(row.totAR / maxAR * 10) : null;
-    const m = [row.moyFR, row.moyAR].filter(isNum);
-    row.moyFA = m.length ? r2(m.reduce((a, c) => a + c, 0) / m.length) : null;
-    row.totFA = (isNum(row.moyFA)) ? (row.totFR || 0) + (row.totAR || 0) : null;
-    row.resultat = isNum(row.moyFA) ? (row.moyFA >= state.passage ? 'ADMIS(E)' : 'INSUFFISANT') : '';
-    return row;
-  });
-  const idxNamed = rows.map((r, i) => r.named ? i : -1).filter(i => i >= 0);
-  const rk = (key) => {
-    const vals = rows.map(r => r.named ? r[key] : null);
-    const rr = rankOf(vals);
-    rows.forEach((r, i) => { r['rang' + key.slice(3)] = rr[i]; });
-  };
-  rk('moyFR'); rk('moyAR'); rk('moyFA');
-  rows.maxFR = maxFR; rows.maxAR = maxAR; rows.bar = b; rows.nNamed = idxNamed.length;
-  rows.domMax = {};
-  for (const k in DOMAINS) rows.domMax[k] = sumBar(b, DOMAINS[k]);
-  return rows;
-}
-
-function mentionOf(state, moy) {
-  if (!isNum(moy)) return null;
-  let best = null;
-  state.mentions.forEach(m => { if (moy >= m[0] && (!best || m[0] >= best[0])) best = m; });
-  return best;
-}
-
-function calcAnnual(state, cls) {
-  const T = [1, 2, 3].map(t => calcTrim(state, cls, t));
-  const base = T[0];
-  const rows = base.map((r, i) => {
-    const o = { s: r.s, named: r.named };
-    if (!r.named) return o;
-    o.m = T.map(x => x[i].moyFA);
-    o.rg = T.map(x => x[i].rangFA);
-    const present = o.m.filter(isNum);
-    o.moy = present.length ? r2(present.reduce((a, c) => a + c, 0) / present.length) : null;
-    return o;
-  });
-  const rr = rankOf(rows.map(r => r.named ? r.moy : null));
-  const t3any = T[2].some(r => r.named && isNum(r.moyFA));
-  rows.forEach((r, i) => {
-    if (!r.named) return;
-    r.rang = rr[i];
-    const m = mentionOf(state, r.moy);
-    r.mention = m ? m[1] : '';
-    r.decision = (isNum(r.moy) && t3any) ? (r.moy >= state.passage ? 'Passe' : 'Redouble') : '';
-  });
-  rows.T = T;
-  return rows;
-}
-
-function sexOf(s) { return (s.sexe || '').toUpperCase(); }
-
-/* Statistiques : renvoie des blocs {G,F,T} par trimestre */
-function calcStats(state, cls) {
-  const A = calcAnnual(state, cls);
-  const T = A.T;
-  const named = (state.students[cls] || []).map((s, i) => ({ s, i })).filter(x => fullName(x.s) !== '');
-  const cnt = (pred) => {
-    const g = named.filter(x => sexOf(x.s) === 'G' && pred(x.i)).length;
-    const f = named.filter(x => sexOf(x.s) === 'F' && pred(x.i)).length;
-    const tot = named.filter(x => pred(x.i)).length;
-    return { G: g, F: f, T: tot };
-  };
-  const pct = (a, b) => ({ G: b.G ? a.G / b.G : null, F: b.F ? a.F / b.F : null, T: b.T ? a.T / b.T : null });
-  const block = (getVal) => {
-    const eff = cnt(() => true);
-    const out = [];
-    [0, 1, 2].forEach(t => {
-      const comp = cnt(i => isNum(getVal(t, i)));
-      const moy = cnt(i => isNum(getVal(t, i)) && getVal(t, i) >= state.passage);
-      out.push({ eff, comp, moy, pct: pct(moy, comp) });
-    });
-    return out;
-  };
-  const res = {
-    FA: block((t, i) => T[t][i].moyFA),
-    FR: block((t, i) => T[t][i].moyFR),
-    AR: block((t, i) => T[t][i].moyAR)
-  };
-  // annuel franco-arabe
-  const eff = cnt(() => true);
-  const comp = cnt(i => isNum(A[i].moy));
-  const moy = cnt(i => isNum(A[i].moy) && A[i].moy >= state.passage);
-  res.annuel = { eff, comp, moy, pct: pct(moy, comp) };
-  // performance par domaine
-  res.perf = {};
-  Object.keys(DOMAINS).forEach(k => {
-    res.perf[k] = [0, 1, 2].map(t => {
-      const mx = T[t].domMax[k];
-      if (!mx) return null;
-      return cnt(i => isNum(T[t][i].dom[k]) && T[t][i].dom[k] >= mx * state.seuil);
-    });
-  });
-  const agg = (arr) => {
-    const v = arr.filter(isNum);
-    return v.length ? { avg: v.reduce((a, c) => a + c, 0) / v.length, max: Math.max(...v), min: Math.min(...v) } : null;
-  };
-  res.classe = [0, 1, 2].map(t => agg(T[t].filter(r => r.named).map(r => r.moyFA)));
-  res.classe.push(agg(A.filter(r => r.named).map(r => r.moy)));
-  res.annual = A;
-  return res;
-}
-
-/* Classement */
-function calcClassement(state, cls, period, order) {
-  let rows;
-  if (period === 4) {
-    const A = calcAnnual(state, cls);
-    rows = A.filter(r => r.named).map(r => ({ s: r.s, fr: null, ar: null, fa: r.moy }));
-  } else {
-    const T = calcTrim(state, cls, period);
-    rows = T.filter(r => r.named).map(r => ({ s: r.s, fr: r.moyFR, ar: r.moyAR, fa: r.moyFA }));
-  }
-  const key = order === 'fr' ? 'fr' : order === 'ar' ? 'ar' : 'fa';
-  const ranks = rankOf(rows.map(r => r[key]));
-  rows.forEach((r, i) => r.rang = ranks[i]);
-  if (order === 'alpha') {
-    rows.sort((a, b) => (a.s.nom || '').localeCompare(b.s.nom || '', 'fr') || (a.s.prenoms || '').localeCompare(b.s.prenoms || '', 'fr'));
-  } else {
-    rows.sort((a, b) => {
-      const x = a[key], y = b[key];
-      if (isNum(x) && isNum(y)) return y - x;
-      if (isNum(x)) return -1;
-      if (isNum(y)) return 1;
-      return 0;
-    });
-  }
-  return rows;
-}
-
-/* ===== Import .xlsx (sans bibliothèque) ===== */
-async function inflateRaw(u8) {
-  const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-async function readZip(buf) {
-  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  let i = buf.length - 22;
-  while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
-  if (i < 0) throw new Error('Fichier .xlsx invalide');
-  const n = dv.getUint16(i + 10, true), cd = dv.getUint32(i + 16, true);
-  const dec = new TextDecoder();
-  const files = {};
-  let p = cd;
-  for (let k = 0; k < n; k++) {
-    if (dv.getUint32(p, true) !== 0x02014b50) break;
-    const method = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true);
-    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
-    const lho = dv.getUint32(p + 42, true);
-    const name = dec.decode(buf.subarray(p + 46, p + 46 + nl));
-    const l2 = dv.getUint16(lho + 26, true), e2 = dv.getUint16(lho + 28, true);
-    const start = lho + 30 + l2 + e2;
-    files[name] = { method, data: buf.subarray(start, start + cs) };
-    p += 46 + nl + el + cl;
-  }
-  const get = async (name) => {
-    const f = files[name]; if (!f) return null;
-    const raw = f.method === 0 ? f.data : await inflateRaw(f.data);
-    return new TextDecoder().decode(raw);
-  };
-  return { get, names: Object.keys(files) };
-}
-const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-function colNum(letters) { let n = 0; for (const c of letters) n = n * 26 + (c.charCodeAt(0) - 64); return n; }
-
-function parseSharedStrings(xml) {
-  if (!xml) return [];
-  const out = [];
-  const re = /<si>([\s\S]*?)<\/si>/g; let m;
-  while ((m = re.exec(xml))) {
-    let txt = ''; const tr = /<t[^>]*>([\s\S]*?)<\/t>/g; let t;
-    while ((t = tr.exec(m[1]))) txt += t[1];
-    out.push(unesc(txt));
-  }
-  return out;
-}
-function parseSheet(xml, sst) {
-  const cells = {};
-  const re = /<c r="([A-Z]+)(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g; let m;
-  while ((m = re.exec(xml))) {
-    const col = colNum(m[1]), row = +m[2], attrs = m[3], body = m[4] || '';
-    const tm = /t="(\w+)"/.exec(attrs); const type = tm ? tm[1] : 'n';
-    let val = null;
-    if (type === 'inlineStr') { const t = /<t[^>]*>([\s\S]*?)<\/t>/.exec(body); val = t ? unesc(t[1]) : ''; }
-    else {
-      const v = /<v>([\s\S]*?)<\/v>/.exec(body); if (!v) continue;
-      if (type === 's') val = sst[+v[1]];
-      else if (type === 'str' || type === 'e') val = unesc(v[1]);
-      else if (type === 'b') val = v[1] === '1';
-      else val = parseFloat(v[1]);
-    }
-    if (val === '' || val === null || (typeof val === 'number' && isNaN(val))) continue;
-    cells[row + ',' + col] = val;
-  }
-  return cells;
-}
-function excelDate(v) {
-  if (v === undefined || v === null || v === '') return '';
-  if (typeof v === 'number') {
-    if (v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 10);
-    return String(v);
-  }
-  const s = String(v).trim();
-  const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(s);
-  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-  return s;
-}
-
-async function importWorkbook(u8, base) {
-  const z = await readZip(u8);
-  const wbx = await z.get('xl/workbook.xml');
-  if (!wbx) throw new Error('Classeur non reconnu');
-  const rels = await z.get('xl/_rels/workbook.xml.rels');
-  const relMap = {};
-  (rels.match(/<Relationship [^>]*>/g) || []).forEach(r => {
-    const id = /Id="([^"]+)"/.exec(r), tg = /Target="([^"]+)"/.exec(r);
-    if (id && tg) relMap[id[1]] = tg[1].replace(/^\/?(xl\/)?/, 'xl/');
-  });
-  const sheets = {};
-  (wbx.match(/<sheet [^>]*>/g) || []).forEach(s => {
-    const nm = /name="([^"]+)"/.exec(s), id = /r:id="([^"]+)"/.exec(s);
-    if (nm && id) sheets[unesc(nm[1])] = relMap[id[1]];
-  });
-  const sst = parseSharedStrings(await z.get('xl/sharedStrings.xml'));
-  const load = async (name) => sheets[name] ? parseSheet(await z.get(sheets[name]), sst) : null;
-  const out = JSON.parse(JSON.stringify(base));
-  const report = { classes: {}, notes: 0 };
-
-  // CLASSES
-  const cl = await load('CLASSES');
-  if (cl) {
-    const g = (r, c) => { const v = cl[r + ',' + c]; return v === undefined ? '' : String(v).trim(); };
-    for (let r = 1; r < 40; r++) {
-      const k = g(r, 2);
-      if (CLASSES.includes(k) && out.classes[k]) {
-        out.classes[k] = { titFR: g(r, 3), matFR: g(r, 4), gradeFR: g(r, 5), titAR: g(r, 6), matAR: g(r, 7), gradeAR: g(r, 8) };
-      }
-    }
-    const lab = { "Inspection d'académie": 'inspAcad', 'Inspection (IEF)': 'ief', 'École': 'ecole', 'District': 'district', 'Année scolaire': 'annee', 'Directeur / Directrice': 'directeur' };
-    for (let r = 1; r < 40; r++) {
-      const k = g(r, 2);
-      if (lab[k]) { for (let c = 3; c <= 6; c++) { const v = g(r, c); if (v) { out.school[lab[k]] = v; break; } } }
-    }
-  }
-  // Paramètres
-  const pr = await load('Paramètres');
-  if (pr) {
-    const g = (r, c) => pr[r + ',' + c];
-    for (let r = 1; r < 45; r++) {
-      const a = g(r, 1);
-      if (a === 'Moyenne de passage (/10)' && isNum(g(r, 2))) out.passage = g(r, 2);
-      if (a === 'Seuil de maîtrise (part du barème)' && isNum(g(r, 2))) out.seuil = g(r, 2);
-      if (a === 'Langue & Communication - Ressources') {
-        FIELDS.forEach((f, i) => { out.bareme[f] = [0, 1, 2, 3, 4, 5].map(j => { const v = g(r + i, 2 + j); return isNum(v) ? v : null; }); });
-      }
-      if (a === 'Moyenne à partir de (/10)') {
-        const ms = [];
-        for (let q = r + 1; q < r + 12; q++) { const th = g(q, 1), nm = g(q, 2); if (isNum(th) && nm) ms.push([th, String(nm), String(g(q, 5) || '')]); }
-        if (ms.length) out.mentions = ms;
-      }
-    }
-  }
-  // Saisie
-  for (const k of CLASSES) {
-    const ws = await load('Saisie ' + k);
-    if (!ws) continue;
-    const g = (r, c) => ws[r + ',' + c];
-    const str = (r, c) => { const v = g(r, c); return v === undefined ? '' : String(v).trim(); };
-    let r0 = 0;
-    for (let r = 1; r < 20; r++) { if (g(r, 1) === 1 && g(r + 1, 1) === 2) { r0 = r; break; } }
-    if (!r0) r0 = 7;
-    const L = [];
-    for (let r = r0; r < r0 + 90; r++) {
-      const pre = str(r, 3), nom = str(r, 4);
-      if (!pre && !nom) continue;
-      const sx = str(r, 5).toUpperCase().slice(0, 1);
-      const s = {
-        prenoms: pre, nom: nom, sexe: sx === 'G' || sx === 'F' ? sx : '', entree: excelDate(g(r, 2)), naissance: excelDate(g(r, 6)), lieu: str(r, 7),
-        scolarite: str(r, 9), doubles: str(r, 10), matricule: str(r, 11), pere: str(r, 12), telPere: str(r, 13), mere: str(r, 14), telMere: str(r, 15)
-      };
-      const notes = emptyNotes(); let any = false;
-      for (let t = 0; t < 3; t++) for (let j = 0; j < 13; j++) {
-        const v = g(r, 16 + 13 * t + j);
-        if (isNum(v)) { notes[t][j] = v; any = true; report.notes++; }
-      }
-      s.notes = notes;
-      L.push(s);
-    }
-    out.students[k] = L; report.classes[k] = L.length;
-  }
-  return { state: out, report };
-}
-
-/* ===== Valeurs par défaut (données du classeur) ===== */
-function makeDefault(d) {
-  const st = JSON.parse(JSON.stringify(d));
-  CLASSES.forEach(k => {
-    st.students[k] = (st.students[k] || []).map(s => { s.notes = s.notes || emptyNotes(); return s; });
-  });
-  st.active = 'CM2';
-  return st;
-}
-if (typeof module !== 'undefined' && typeof window === 'undefined') module.exports = { CLASSES, FIELDS, calcTrim, calcAnnual, calcStats, calcClassement, importWorkbook, makeDefault, mentionOf, baremeOf, r2, isNum, emptyNotes, FR_IDX, AR_IDX, DOMAINS };
-
-/* ===== INTERFACE ===== */
-const KEY = 'efa_gestion_v1';
-let S = null;
-let memStore = null;
-const $ = (s, el) => (el || document).querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmt = (x, d = 2) => isNum(x) ? x.toFixed(d).replace('.', ',') : '';
-const pc = x => isNum(x) ? Math.round(x * 1000) / 10 + ' %' : '';
-
-function load() {
-  let raw = null;
-  try { raw = localStorage.getItem(KEY); } catch (e) { }
-  if (raw) { try { S = JSON.parse(raw); } catch (e) { S = null; } }
-  if (!S) S = makeDefault(DEFAULT);
-  CLASSES.forEach(k => { S.students[k] = S.students[k] || []; });
-}
-let saveT = null;
-let cloudT = null;
-let lastCloudWriteAt = null;
-let lastLocalEditAt = 0;
-let cloudClient = null;
-let cloudUser = null;
-let applyingCloud = false;
-let cloudChannel = null;
-// Remplir ces deux valeurs avec Project URL et Publishable key depuis Supabase.
-const SUPABASE_URL = 'https://zvfrndjjsdfabrapfwbr.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_P2pZNT1l9mo5SAPC-8Fobg_ZTTNvUDl';
-function save() {
-  lastLocalEditAt = Date.now();
-  clearTimeout(saveT);
-  saveT = setTimeout(() => {
-    const s = JSON.stringify(S);
-    try { localStorage.setItem(KEY, s); setStatus(cloudUser ? 'Enregistré localement · synchronisation…' : 'Enregistré localement'); }
-    catch (e) { memStore = s; setStatus('Non enregistré localement'); }
-    if (cloudUser && !applyingCloud) {
-      clearTimeout(cloudT);
-      cloudT = setTimeout(syncToCloud, 3000);
-    }
-  }, 250);
-  setStatus('…');
-}
-function setStatus(t) { const e = $('#status'); if (e) e.textContent = t; }
-async function syncToCloud() {
-  if (!cloudClient || !cloudUser || !navigator.onLine || applyingCloud) return;
-  try {
-    const stamp = new Date().toISOString();
-    const { error } = await cloudClient.from('efa_sync').upsert({ user_id: cloudUser.id, payload: S, updated_at: stamp }, { onConflict: 'user_id' });
-    if (error) throw error;
-    lastCloudWriteAt = stamp;
-    setStatus('Synchronisé ✓');
-  } catch (e) { console.error('Supabase sync:', e); setStatus('Hors ligne / synchronisation à vérifier'); }
-}
-async function loadFromCloudOrUploadLocal() {
-  const { data, error } = await cloudClient.from('efa_sync').select('payload,updated_at').eq('user_id', cloudUser.id).maybeSingle();
-  if (error) throw error;
-  if (data && data.payload) {
-    applyingCloud = true;
-    S = data.payload;
-    CLASSES.forEach(k => { S.students[k] = S.students[k] || []; });
-    localStorage.setItem(KEY, JSON.stringify(S));
-    applyingCloud = false;
-    setStatus('Données en ligne chargées ✓');
-  } else {
-    await syncToCloud();
-  }
-}
-function watchCloudChanges() {
-  if (cloudChannel) cloudClient.removeChannel(cloudChannel);
-  cloudChannel = cloudClient.channel('efa-sync-' + cloudUser.id)
-    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'efa_sync', filter: 'user_id=eq.' + cloudUser.id }, payload => {
-      if (!payload.new || !payload.new.payload) return;
-      // Ignorer l'écho de la sauvegarde envoyée par cet appareil : ne pas interrompre la saisie.
-      if (lastCloudWriteAt && Date.parse(payload.new.updated_at) === Date.parse(lastCloudWriteAt)) return;
-      // Ne jamais remplacer les notes pendant une saisie locale récente.
-      if (Date.now() - lastLocalEditAt < 10000) return;
-      applyingCloud = true;
-      S = payload.new.payload;
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
-      applyingCloud = false;
-      setStatus('Mise à jour reçue ✓');
-      render();
-    }).subscribe();
-}
-async function startCloudAuth() {
-  const gate = $('#authGate');
-  if (!window.supabase || SUPABASE_URL.startsWith('COLLER_') || SUPABASE_PUBLISHABLE_KEY.startsWith('COLLER_')) {
-    gate.style.display = 'flex'; $('#authMsg').textContent = 'Configuration Supabase à terminer dans le fichier index.html.'; return;
-  }
-  cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const { data: { session } } = await cloudClient.auth.getSession();
-  if (session) { await onCloudLogin(session.user); return; }
-  gate.style.display = 'flex';
-  $('#authSignIn').onclick = async () => {
-    $('#authMsg').textContent = 'Connexion…';
-    const { data, error } = await cloudClient.auth.signInWithPassword({ email: $('#authEmail').value.trim(), password: $('#authPassword').value });
-    if (error) { $('#authMsg').textContent = error.message; return; }
-    await onCloudLogin(data.user);
-  };
-  $('#authSignUp').onclick = async () => {
-    $('#authMsg').textContent = 'Création du compte…';
-    const { error } = await cloudClient.auth.signUp({ email: $('#authEmail').value.trim(), password: $('#authPassword').value });
-    $('#authMsg').textContent = error ? error.message : 'Compte créé. Vérifiez votre boîte e-mail si une confirmation est demandée, puis connectez-vous.';
-  };
-}
-async function onCloudLogin(user) {
-  cloudUser = user;
-  try {
-    await loadFromCloudOrUploadLocal();
-    $('#authGate').style.display = 'none';
-    $('#back').onclick = () => go('/menu');
-    if (!location.hash) location.hash = '#/menu'; else render();
-    watchCloudChanges();
-  } catch (e) {
-    console.error(e); $('#authGate').style.display = 'flex'; $('#authMsg').textContent = 'Connexion réussie, mais la base de données n’est pas encore prête. Vérifiez la table efa_sync et ses règles RLS.';
-  }
-}
-window.addEventListener('online', () => { if (cloudUser) syncToCloud(); });
-
-/* ---------- Routeur ---------- */
-const routes = {};
-function go(h) { location.hash = h; }
-function render() {
-  const [, page, a, b] = (location.hash || '#/menu').split('/');
-  const fn = routes[page] || routes.menu;
-  let v = $('#view'); const nv = v.cloneNode(false); v.replaceWith(nv); v = nv; window.scrollTo(0, 0);
-  document.body.dataset.page = page || 'menu';
-  $('#back').style.visibility = (page && page !== 'menu') ? 'visible' : 'hidden';
-  fn(v, a, b);
-}
-window.addEventListener('hashchange', render);
-
-function classTabs(cur, make) {
-  return '<div class="tabs">' + CLASSES.map(k => `<a class="tab ${k === cur ? 'on' : ''}" href="${make(k)}">${k}</a>`).join('') + '</div>';
-}
-function head(title, sub) { return `<div class="ph no-print"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>`; }
-function printHead(cls, titre) {
-  const sc = S.school, c = S.classes[cls] || {};
-  return `<div class="ofhead"><div><b>RÉPUBLIQUE DU SÉNÉGAL</b><br>MINISTÈRE DE L'ÉDUCATION NATIONALE<br>${esc(sc.inspAcad)}<br>${esc(sc.ief)}<br>École : ${esc(sc.ecole)}</div>
-  <div class="r"><b>${titre}</b><br>Classe : ${cls} &nbsp; Année : ${esc(sc.annee)}<br>Effectif : ${(S.students[cls] || []).filter(s => fullName(s)).length}</div></div>`;
-}
-
-/* ---------- MENU ---------- */
-routes.menu = (v) => {
-  const btn = (h, ic, t, cl) => `<a class="btn ${cl}" href="#/${h}"><span class="ic">${ic}</span>${t}</a>`;
-  v.innerHTML = `
-  <div class="hero"><small>RÉPUBLIQUE DU SÉNÉGAL — MINISTÈRE DE L'ÉDUCATION NATIONALE</small>
-   <h1>Gestion des bulletins</h1><p>École élémentaire franco-arabe · CI au CM2</p>
-   <div class="ecole">${esc(S.school.ecole)} — ${esc(S.school.annee)}</div></div>
-  <div class="sec">1 · Préparation</div>
-  <div class="grid3">${btn('accueil', '🏠', 'Accueil', 'g')}${btn('classes', '🏫', 'Classes', 'g')}${btn('params', '⚙️', 'Paramètres', 'g')}</div>
-  <div class="sec">2 · Saisie des notes (CI au CM2)</div>
-  <div class="grid3">${CLASSES.map(k => btn('saisie/' + k, '✏️', 'Saisie ' + k, 't')).join('')}</div>
-  <div class="sec">3 · Listes nominatives</div>
-  <div class="grid1">${btn('listes/' + S.active, '👥', 'Listes nominatives des élèves (CI au CM2)', 'v')}</div>
-  <div class="sec">4 · Bulletins</div>
-  <div class="grid3">${[1, 2, 3].map(t => btn('bulletins/' + t + '/' + S.active, '📄', (t === 1 ? '1er' : t + 'e') + ' Trimestre (bulletins)', 'a')).join('')}</div>
-  <div class="sec">5 · Résultats</div>
-  <div class="grid2">${btn('stats/' + S.active, '📊', 'Statistiques', 'r')}${btn('classement/' + S.active, '🏆', 'Classement', 'r')}</div>
-  <p class="foot">Classe active : <b>${S.active}</b> · Les données sont enregistrées sur cet appareil.</p>`;
+/* ===== Produits / comptage ===== */
+R.produits=v=>{
+ v.innerHTML=head('Comptage des produits','Saisissez la quantité comptée : prix total et marchandises se calculent seuls.')+
+ `<button class="pri scanbtn" id="scanb">📷 Scanner un code-barres</button><div class="findbar"><input id="q" placeholder="🔍 Nom ou code-barres…" style="flex:1;min-width:0"><button class="pri" id="snap">💾 Enregistrer</button></div><div class="bar"><button id="add">+ Produit sans code-barres</button></div>
+  <div class="bar"><button id="sort" class="ghost">A→Z</button><button id="zero" class="ghost">Remettre les quantités à zéro</button></div>
+  <div id="list"></div><div class="tot" id="ptot"></div>`;
+ const cur_=cur();
+ const rowHtml=p=>`<div class="pr" data-id="${p.id}"><div class="prh"><input class="nm" data-f="nom" placeholder="Nom du produit" value="${esc(p.nom)}"><button class="del" data-del="${p.id}">✕</button></div>
+  <div class="prg"><label style="grid-column:1/-1">Code-barres<input data-f="code" inputmode="numeric" value="${esc(p.code)}"></label><label>Prix d'achat<input data-f="achat" inputmode="decimal" value="${p.achat===''||p.achat==null?'':p.achat}"></label>
+  <label>Prix de vente<input data-f="vente" inputmode="decimal" value="${p.vente===''||p.vente==null?'':p.vente}"></label>
+  <label>Quantité<div class="qt"><button data-m="-1">−</button><input data-f="qte" inputmode="decimal" value="${p.qte===''||p.qte==null?'':p.qte}"><button data-m="1">+</button></div></label>
+  <div class="pt"><span>Prix total</span><b data-t>${M(pu(p)*num(p.qte))}</b></div></div></div>`;
+ const draw=()=>{const f=($('#q').value||'').toLowerCase();const L=S.produits.filter(p=>!f||(p.nom||'').toLowerCase().includes(f)||String(p.code||'').includes(f));
+  $('#list').innerHTML=L.length?L.map(rowHtml).join(''):`<p class="mut c">${S.produits.length?'Aucun résultat.':'Aucun produit. Touchez « + Produit » pour commencer.'}</p>`;tot()};
+ const tot=()=>{const c=calc();$('#ptot').innerHTML=`<div><span>Marchandises total</span><b>${M(c.marchandises)}</b></div><div><span>Marge potentielle (vente − achat)</span><b>${M(c.marge)}</b></div><div><span>${c.nbProduits} produits · articles</span><b>${money(c.nbArticles)}</b></div>`};
+ draw();
+ $('.findbar').style.top=$('header.top').offsetHeight+'px';
+ $('#q').oninput=draw;
+ $('#q').onkeydown=e=>{const c=e.target.value.trim();if(e.key==='Enter'&&/^\d{8,14}$/.test(c)){e.preventDefault();e.target.value='';draw();openScanner(draw,c)}};
+ v.onclick=e=>{const t=e.target;
+  if(t.id==='scanb')openScanner(draw);
+  if(t.id==='add'){S.produits.unshift({id:uid(),nom:'',achat:'',vente:'',qte:''});$('#q').value='';save();draw();const i=$('#list .nm');if(i)i.focus()}
+  if(t.id==='sort'){S.produits.sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr'));save();draw()}
+  if(t.id==='zero'&&confirm('Remettre toutes les quantités à zéro (nouveau comptage) ? Les produits et prix sont conservés.')){S.produits.forEach(p=>p.qte='');save();draw()}
+  if(t.id==='snap'){const n=prompt("Nom de cet inventaire :",'Inventaire du '+fdate(today()));if(n){S.historique.unshift({id:uid(),date:today(),nom:n,c:calc(),nb:S.produits.length});save();alert('Inventaire enregistré dans l\'historique.')}}
+  const d=t.closest('[data-del]');if(d){const p=S.produits.find(x=>x.id===d.dataset.del);if(confirm('Supprimer '+(p.nom||'ce produit')+' ?')){S.produits=S.produits.filter(x=>x!==p);save();draw()}}
+  const m=t.closest('[data-m]');if(m){const row=m.closest('.pr');const p=S.produits.find(x=>x.id===row.dataset.id);p.qte=Math.max(0,num(p.qte)+(+m.dataset.m));row.querySelector('[data-f=qte]').value=p.qte;row.querySelector('[data-t]').textContent=M(pu(p)*num(p.qte));save();tot()}};
+ v.oninput=e=>{const t=e.target;if(!t.dataset.f)return;const row=t.closest('.pr');if(!row)return;const p=S.produits.find(x=>x.id===row.dataset.id);
+  p[t.dataset.f]=t.dataset.f==='nom'?t.value:t.value;row.querySelector('[data-t]').textContent=M(pu(p)*num(p.qte));save();tot()};
+ v.addEventListener('focusin',e=>{if(e.target.matches('.prg input'))e.target.select()});
 };
 
-/* ---------- ACCUEIL ---------- */
-routes.accueil = (v) => {
-  const tot = CLASSES.reduce((a, k) => a + S.students[k].filter(s => fullName(s)).length, 0);
-  v.innerHTML = head('Accueil', S.school.ecole + ' — ' + S.school.annee) + `
-  <div class="card"><div class="stats">
-   ${CLASSES.map(k => `<a href="#/saisie/${k}"><b>${S.students[k].filter(s => fullName(s)).length}</b><span>${k}</span></a>`).join('')}
-   <a href="#/classes"><b>${tot}</b><span>Total</span></a></div></div>
-  <div class="card"><h3>Mode d'emploi</h3><ol class="how">
-   <li><b>Classes</b> : renseignez l'école et les titulaires.</li>
-   <li><b>Paramètres</b> : vérifiez les barèmes de chaque classe, la moyenne de passage et les mentions.</li>
-   <li><b>Saisie</b> : ajoutez les élèves puis tapez les notes trimestre par trimestre.</li>
-   <li><b>Listes</b>, <b>Bulletins</b>, <b>Statistiques</b>, <b>Classement</b> : tout se calcule automatiquement.</li>
-   <li>Note vide = non composé (ne compte pas). Moyenne franco-arabe = (moyenne français + moyenne arabe) ÷ 2.</li>
-   <li><b>Paramètres → Sauvegarde</b> : exportez régulièrement vos données.</li></ol></div>`;
-};
-
-/* ---------- CLASSES ---------- */
-routes.classes = (v) => {
-  const sc = S.school;
-  const lab = { inspAcad: "Inspection d'académie", ief: 'Inspection (IEF)', ecole: 'École', district: 'District', annee: 'Année scolaire', directeur: 'Directeur / Directrice' };
-  v.innerHTML = head('Classes', 'Choisissez la classe de travail et renseignez les titulaires.') + `
-  <div class="card"><h3>Informations de l'école</h3>${Object.keys(lab).map(k => `<label class="f"><span>${lab[k]}</span><input data-sc="${k}" value="${esc(sc[k])}"></label>`).join('')}</div>
-  ${CLASSES.map(k => {
-    const c = S.classes[k]; const n = S.students[k].filter(s => fullName(s)).length;
-    return `<div class="card cls ${S.active === k ? 'act' : ''}"><div class="clh"><h3>${k} <small>${n} élèves</small></h3>
-     <button class="mini" data-act="${k}">${S.active === k ? '✓ Classe active' : 'Choisir'}</button> <a class="mini" href="#/saisie/${k}">✏️ Saisir</a></div>
-     <div class="two">
-      <label class="f"><span>Titulaire français</span><input data-c="${k}.titFR" value="${esc(c.titFR)}"></label>
-      <label class="f"><span>Matricule (FR)</span><input data-c="${k}.matFR" value="${esc(c.matFR)}"></label>
-      <label class="f"><span>Corps &amp; grade (FR)</span><input data-c="${k}.gradeFR" value="${esc(c.gradeFR)}"></label>
-      <label class="f"><span>Titulaire arabe</span><input data-c="${k}.titAR" value="${esc(c.titAR)}"></label>
-      <label class="f"><span>Matricule (AR)</span><input data-c="${k}.matAR" value="${esc(c.matAR)}"></label>
-      <label class="f"><span>Corps &amp; grade (AR)</span><input data-c="${k}.gradeAR" value="${esc(c.gradeAR)}"></label></div></div>`;
-  }).join('')}`;
-  v.addEventListener('input', e => {
-    const t = e.target;
-    if (t.dataset.sc) S.school[t.dataset.sc] = t.value;
-    if (t.dataset.c) { const [k, f] = t.dataset.c.split('.'); S.classes[k][f] = t.value; }
-    save();
-  });
-  v.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) { S.active = b.dataset.act; save(); render(); } });
-};
-
-/* ---------- SAISIE ---------- */
-routes.saisie = (v, cls, t) => {
-  cls = CLASSES.includes(cls) ? cls : S.active; S.active = cls;
-  const mode = t === 'eleves' ? 'eleves' : 'notes';
-  const tr = (['1', '2', '3'].includes(t)) ? +t : (S.lastTrim || 1);
-  S.lastTrim = tr;
-  const base = '#/saisie/' + cls;
-  v.innerHTML = head('Saisie — ' + cls, 'Élèves et notes de la classe.') + classTabs(cls, k => '#/saisie/' + k + (mode === 'eleves' ? '/eleves' : '/' + tr)) +
-    `<div class="seg no-print"><a class="${mode === 'notes' ? 'on' : ''}" href="${base}/${tr}">📝 Notes</a><a class="${mode === 'eleves' ? 'on' : ''}" href="${base}/eleves">👤 Élèves</a></div><div id="sbody"></div>`;
-  (mode === 'eleves' ? saisieEleves : saisieNotes)($('#sbody'), cls, tr);
-};
-
-function saisieEleves(el, cls) {
-  const L = S.students[cls];
-  const cols = [['prenoms', 'Prénoms', 'text', 150], ['nom', 'Nom', 'text', 120], ['sexe', 'Sexe', 'sel', 60], ['naissance', 'Naissance', 'date', 130], ['lieu', 'Lieu', 'text', 110], ['matricule', 'Matricule', 'text', 100], ['entree', "Date d'entrée", 'date', 130], ['scolarite', 'Scolarité', 'text', 80], ['doubles', 'Doublées', 'text', 80], ['pere', 'Père', 'text', 120], ['telPere', 'Tél. père', 'text', 100], ['mere', 'Mère', 'text', 130], ['telMere', 'Tél. mère', 'text', 100]];
-  const cell = (s, i, c) => c[2] === 'sel' ? `<select data-i="${i}" data-f="${c[0]}"><option></option><option${s.sexe === 'G' ? ' selected' : ''}>G</option><option${s.sexe === 'F' ? ' selected' : ''}>F</option></select>` :
-    `<input data-i="${i}" data-f="${c[0]}" type="${c[2] === 'date' ? 'date' : 'text'}" value="${esc(s[c[0]])}" style="min-width:${c[3]}px">`;
-  const draw = () => {
-    el.innerHTML = `<div class="bar no-print"><button class="pri" id="add">+ Ajouter un élève</button> <button id="swap" class="ghost">⇄ Intervertir Prénoms/Nom</button> <button id="sortb" class="ghost">A→Z</button>
-     <span class="mut">${L.filter(s => fullName(s)).length} élèves · Sexe renseigné : ${L.filter(s => s.sexe).length}</span></div>
-     <div class="tw"><table class="tb"><thead><tr><th class="n">N°</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
-     ${L.map((s, i) => `<tr><td class="n">${i + 1}</td>${cols.map(c => `<td>${cell(s, i, c)}</td>`).join('')}<td><button class="del" data-del="${i}" title="Supprimer">✕</button></td></tr>`).join('')}</tbody></table></div>`;
-  };
+/* ===== Listes génériques (liquidité, clients, fournisseurs) ===== */
+function listPage(key,title,sub,label,placeholder,unit){
+ R[key]=v=>{const draw=()=>{const L=S[key];const tot=sum(L,x=>num(x.montant));
+  v.innerHTML=head(title,sub)+`<div class="bar"><button class="pri" id="add">+ ${label}</button></div>
+  ${L.map(x=>`<div class="li" data-id="${x.id}"><input class="nm" data-f="nom" placeholder="${placeholder}" value="${esc(x.nom)}"><input class="am" data-f="montant" inputmode="decimal" placeholder="0" value="${x.montant===''||x.montant==null?'':x.montant}"><span class="u">${esc(S.devise)}</span><button class="del" data-del="${x.id}">✕</button></div>`).join('')||`<p class="mut c">Rien pour le moment.</p>`}
+  <div class="tot"><div><span>Total ${unit}</span><b id="tt">${M(tot)}</b></div></div>`};
   draw();
-  el.onclick = e => {
-    if (e.target.id === 'add') { L.push({ prenoms: '', nom: '', sexe: '', entree: '', naissance: '', lieu: '', scolarite: '', doubles: '', matricule: '', pere: '', telPere: '', mere: '', telMere: '', notes: emptyNotes() }); save(); draw(); const ins = el.querySelectorAll('tbody tr:last-child input'); if (ins[0]) ins[0].focus(); }
-    if (e.target.id === 'swap') { if (confirm('Intervertir les colonnes Prénoms et Nom pour tous les élèves de ' + cls + ' ?')) { L.forEach(s => { const x = s.prenoms; s.prenoms = s.nom; s.nom = x; }); save(); draw(); } }
-    if (e.target.id === 'sortb') { if (confirm('Trier la liste par ordre alphabétique (les notes suivent les élèves) ?')) { L.sort((a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr') || (a.prenoms || '').localeCompare(b.prenoms || '', 'fr')); save(); draw(); } }
-    const d = e.target.closest('[data-del]');
-    if (d) { const i = +d.dataset.del; if (confirm('Supprimer ' + (fullName(L[i]) || 'cette ligne') + ' et ses notes ?')) { L.splice(i, 1); save(); draw(); } }
-  };
-  el.oninput = el.onchange = e => {
-    const t = e.target; if (t.dataset.f === undefined) return;
-    L[+t.dataset.i][t.dataset.f] = t.dataset.f === 'sexe' ? t.value : t.value;
-    save();
-  };
-}
+  v.onclick=e=>{if(e.target.id==='add'){S[key].push({id:uid(),nom:'',montant:''});save();draw();const a=v.querySelectorAll('.li .nm');a[a.length-1].focus()}
+   const d=e.target.closest('[data-del]');if(d){const x=S[key].find(q=>q.id===d.dataset.del);if(confirm('Supprimer '+(x.nom||'cette ligne')+' ?')){S[key]=S[key].filter(q=>q!==x);save();draw()}}};
+  v.oninput=e=>{const t=e.target;if(!t.dataset.f)return;const x=S[key].find(q=>q.id===t.closest('.li').dataset.id);x[t.dataset.f]=t.value;$('#tt').textContent=M(sum(S[key],q=>num(q.montant)));save()};
+  v.addEventListener('focusin',e=>{if(e.target.matches('.am'))e.target.select()})}}
+listPage('liquidite','Liquidité','Argent disponible : caisse, banque, mobile money…','Compte','Ex. : Caisse','liquidité');
+listPage('clients','Clients','Montants que vos clients vous doivent (crédits).','Client','Nom du client','clients');
+listPage('fournisseurs','Fournisseurs','Montants que vous devez à vos fournisseurs.','Fournisseur','Nom du fournisseur','fournisseurs');
 
-function saisieNotes(el, cls, tr) {
-  const L = S.students[cls];
-  const bar = baremeOf(S, cls);
-  const cols = FIELDS.map((f, i) => i).filter(i => bar[i]);
-  const seg = [1, 2, 3].map(t => `<a class="${t === tr ? 'on' : ''}" href="#/saisie/${cls}/${t}">${t === 1 ? '1er' : t + 'e'} trimestre</a>`).join('');
-  el.innerHTML = `<div class="seg no-print">${seg}</div>
-   <div class="tw"><table class="tb notes"><thead><tr><th class="n">N°</th><th class="nm">Prénoms et nom</th>${cols.map(i => `<th>${FIELD_SHORT[FIELDS[i]]}<em>/${bar[i]}</em></th>`).join('')}<th class="c">Tot. FR</th><th class="c">Moy. FR</th><th class="c">Tot. AR</th><th class="c">Moy. AR</th><th class="c">Moy. F-A</th><th class="c">Rang</th></tr></thead><tbody>
-   ${L.map((s, i) => fullName(s) ? `<tr data-r="${i}"><td class="n">${i + 1}</td><td class="nm">${esc(fullName(s))}</td>${cols.map(j => `<td><input class="ni" inputmode="decimal" data-i="${i}" data-j="${j}" data-max="${bar[j]}" value="${isNum(s.notes[tr - 1][j]) ? String(s.notes[tr - 1][j]).replace('.', ',') : ''}"></td>`).join('')}
-     <td class="c" data-k="totFR"></td><td class="c" data-k="moyFR"></td><td class="c" data-k="totAR"></td><td class="c" data-k="moyAR"></td><td class="c b" data-k="moyFA"></td><td class="c b" data-k="rangFA"></td></tr>` : '').join('')}
-   </tbody></table></div>
-   <p class="mut">Barème (classe ${cls}) — Français : ${sumBar(bar, FR_IDX)} · Arabe : ${sumBar(bar, AR_IDX)}. Laissez vide si l'élève n'a pas composé. Case rouge = note supérieure au barème.</p>`;
-  const refresh = () => {
-    const T = calcTrim(S, cls, tr);
-    el.querySelectorAll('tbody tr[data-r]').forEach(tr_ => {
-      const r = T[+tr_.dataset.r];
-      tr_.querySelectorAll('[data-k]').forEach(td => {
-        const k = td.dataset.k; const x = r[k];
-        td.textContent = (k.startsWith('rang')) ? (x || '') : fmt(x, k.startsWith('tot') ? 1 : 2).replace(/,0$/, '');
-        if (k === 'moyFA') td.className = 'c b ' + (isNum(x) ? (x >= S.passage ? 'ok' : 'ko') : '');
-      });
-    });
-  };
-  refresh();
-  el.oninput = e => {
-    const t = e.target; if (!t.classList.contains('ni')) return;
-    const raw = t.value.trim().replace(',', '.');
-    const i = +t.dataset.i, j = +t.dataset.j;
-    let val = null;
-    if (raw !== '') { val = parseFloat(raw); if (isNaN(val)) { t.classList.add('bad'); return; } }
-    t.classList.toggle('bad', isNum(val) && (val > +t.dataset.max || val < 0));
-    S.students[cls][i].notes[tr - 1][j] = val;
-    save(); refresh();
-  };
-  el.onkeydown = e => {
-    if (e.key === 'Enter' && e.target.classList.contains('ni')) {
-      e.preventDefault();
-      const all = [...el.querySelectorAll('.ni')]; const k = all.indexOf(e.target);
-      const nxt = all[k + (e.shiftKey ? -1 : 1)]; if (nxt) { nxt.focus(); nxt.select(); }
-    }
-  };
-  el.querySelectorAll('.ni').forEach(n => n.addEventListener('focus', () => n.select()));
-}
+R.fonds=v=>{v.innerHTML=head('Fonds','Le capital que vous avez investi au départ dans le magasin. Il sert à calculer le bénéfice.')+
+ `<div class="card"><label class="f"><span>Montant du fonds (${esc(S.devise)})</span><input id="fo" inputmode="decimal" value="${S.fonds||''}" placeholder="0"></label>
+ <label class="f"><span>Note</span><input id="fn" value="${esc(S.fondsNote)}"></label><p class="mut" id="fv">${M(num(S.fonds))}</p></div>`;
+ $('#fo').oninput=e=>{S.fonds=e.target.value;$('#fv').textContent=M(num(S.fonds));save()};$('#fn').oninput=e=>{S.fondsNote=e.target.value;save()}};
 
-/* ---------- PARAMÈTRES ---------- */
-routes.params = (v) => {
-  v.innerHTML = head('Paramètres', 'Barèmes par classe, moyenne de passage, mentions et sauvegarde.') + `
-  <div class="card"><h3>Règles de calcul</h3><div class="two">
-   <label class="f"><span>Moyenne de passage (/10)</span><input id="pas" inputmode="decimal" value="${S.passage}"></label>
-   <label class="f"><span>Seuil de maîtrise (part du barème, ex. 0,5)</span><input id="seu" inputmode="decimal" value="${S.seuil}"></label></div></div>
-  <div class="card"><h3>Barèmes par classe</h3><p class="mut">Laissez vide une discipline non enseignée.</p>
-   <div class="tw"><table class="tb"><thead><tr><th>Discipline</th>${CLASSES.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>
-   ${FIELDS.map(f => `<tr><td class="nm w">${FIELD_LABEL[f]}</td>${CLASSES.map((k, ci) => `<td><input class="ni" inputmode="decimal" data-f="${f}" data-c="${ci}" value="${isNum(S.bareme[f][ci]) ? S.bareme[f][ci] : ''}"></td>`).join('')}</tr>`).join('')}
-   <tr class="tot"><td class="nm w">Total français</td>${CLASSES.map(k => `<td class="c">${sumBar(baremeOf(S, k), FR_IDX)}</td>`).join('')}</tr>
-   <tr class="tot"><td class="nm w">Total arabe</td>${CLASSES.map(k => `<td class="c">${sumBar(baremeOf(S, k), AR_IDX)}</td>`).join('')}</tr></tbody></table></div></div>
-  <div class="card"><h3>Mentions (moyenne /10)</h3><div class="tw"><table class="tb"><thead><tr><th>À partir de</th><th>Mention</th><th>الملاحظة</th></tr></thead><tbody>
-   ${S.mentions.map((m, i) => `<tr><td><input class="ni" data-m="${i}.0" value="${m[0]}"></td><td><input data-m="${i}.1" value="${esc(m[1])}"></td><td><input dir="rtl" data-m="${i}.2" value="${esc(m[2])}"></td></tr>`).join('')}</tbody></table></div></div>
-  <div class="card"><h3>Sauvegarde et échange avec Excel</h3>
-   <p class="mut">Les données sont dans cet appareil. Exportez régulièrement et gardez une copie.</p>
-   <div class="bar"><button class="pri" id="ex-json">⬇ Sauvegarde (.json)</button><button id="ex-xlsx">⬇ Export Excel (.xlsx)</button></div>
-   <div class="bar"><label class="filebtn">⬆ Restaurer une sauvegarde (.json)<input type="file" id="im-json" accept=".json,application/json" hidden></label>
-   <label class="filebtn">⬆ Importer un classeur Excel (.xlsx)<input type="file" id="im-xlsx" accept=".xlsx" hidden></label></div>
-   <p class="mut">L'import d'un classeur <b>Gestion EFA</b> remplace les élèves, notes, barèmes et classes de l'application.</p>
-   <div class="bar"><button class="danger" id="reset">Tout effacer (remettre les données d'origine)</button></div><div id="msg" class="msg"></div></div>`;
-  const msg = t => { $('#msg').textContent = t; };
-  v.oninput = e => {
-    const t = e.target;
-    if (t.id === 'pas') { const x = parseFloat(t.value.replace(',', '.')); if (isNum(x)) S.passage = x; }
-    if (t.id === 'seu') { const x = parseFloat(t.value.replace(',', '.')); if (isNum(x)) S.seuil = x; }
-    if (t.dataset.f) { const x = t.value.trim() === '' ? null : parseFloat(t.value.replace(',', '.')); S.bareme[t.dataset.f][+t.dataset.c] = isNum(x) ? x : null; }
-    if (t.dataset.m) { const [i, j] = t.dataset.m.split('.').map(Number); S.mentions[i][j] = j === 0 ? (parseFloat(t.value.replace(',', '.')) || 0) : t.value; }
-    save();
-  };
-  v.onchange = async e => {
-    const t = e.target;
-    if (t.dataset.f) { render(); return; }
-    if (t.id === 'im-json' && t.files[0]) {
-      try { const o = JSON.parse(await t.files[0].text()); if (!o.students || !o.bareme) throw 0; if (!confirm('Remplacer les données actuelles par cette sauvegarde ?')) return; S = o; save(); msg('Sauvegarde restaurée.'); } catch (x) { msg('Fichier invalide.'); }
-    }
-    if (t.id === 'im-xlsx' && t.files[0]) {
-      try {
-        if (!confirm('Importer ce classeur ? Les données actuelles seront remplacées.')) return;
-        const buf = new Uint8Array(await t.files[0].arrayBuffer());
-        const { state, report } = await importWorkbook(buf, S);
-        state.active = S.active; S = state; save();
-        msg('Import réussi : ' + CLASSES.map(k => k + ' ' + (report.classes[k] || 0)).join(' · ') + ' — ' + report.notes + ' notes.');
-      } catch (x) { msg('Import impossible : ' + (x.message || x)); }
-    }
-  };
-  v.onclick = e => {
-    const id = e.target.id;
-    if (id === 'ex-json') download('Gestion_EFA_sauvegarde_' + new Date().toISOString().slice(0, 10) + '.json', new Blob([JSON.stringify(S)], { type: 'application/json' }));
-    if (id === 'ex-xlsx') download('Gestion_EFA_export_' + new Date().toISOString().slice(0, 10) + '.xlsx', exportXlsx());
-    if (id === 'reset' && confirm('Effacer TOUTES les données et revenir aux données d\'origine ?') && confirm('Dernière confirmation : tout sera perdu.')) { S = makeDefault(DEFAULT); save(); msg('Données remises à zéro.'); render(); }
-  };
-};
-function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+/* ===== Synthèse ===== */
+R.synthese=v=>{const c=calc();
+ v.innerHTML=head('Synthèse de l\'inventaire',fdate(today()))+`<div class="bar"><button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div>
+ <div class="sheet"><h3 class="ctr">${esc(S.magasin)} — INVENTAIRE DU ${fdate(today())}</h3>
+ <table class="bt"><tbody>${kpis(c).map(k=>`<tr class="${['avoirGlobal','avoirReel','benefice'].includes(k[1])?'tt':''}"><td>${k[0]}<br><small>${k[3]}</small></td><td class="r">${M(k[2])}</td></tr>`).join('')}</tbody></table>
+ <h4>Détail des produits</h4><table class="bt"><thead><tr><th>Produit</th><th>PU ${S.val==='vente'?'vente':'achat'}</th><th>Qté</th><th>Prix total</th></tr></thead><tbody>
+ ${S.produits.filter(p=>p.nom).map(p=>`<tr><td>${esc(p.nom)}</td><td class="r">${money(pu(p))}</td><td class="r">${money(num(p.qte))}</td><td class="r">${money(pu(p)*num(p.qte))}</td></tr>`).join('')}
+ <tr class="tt"><td colspan="3">MARCHANDISES TOTAL</td><td class="r">${money(c.marchandises)}</td></tr></tbody></table>
+ ${[['liquidite','Liquidité'],['clients','Clients'],['fournisseurs','Fournisseurs']].map(([k,t])=>S[k].length?`<h4>${t}</h4><table class="bt"><tbody>${S[k].map(x=>`<tr><td>${esc(x.nom)}</td><td class="r">${money(num(x.montant))}</td></tr>`).join('')}<tr class="tt"><td>Total</td><td class="r">${money(sum(S[k],x=>num(x.montant)))}</td></tr></tbody></table>`:'').join('')}
+ <div class="sign"><div>Le gérant</div><div>Signature</div></div></div>`};
 
-/* ---------- Export xlsx (écrivain minimal) ---------- */
-const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-function zipStore(files) {
-  const enc = new TextEncoder(); const parts = [], cd = []; let off = 0;
-  const u16 = n => [n & 255, n >> 8 & 255], u32 = n => [n & 255, n >> 8 & 255, n >> 16 & 255, n >>> 24 & 255];
-  files.forEach(([name, text]) => {
-    const nb = enc.encode(name), d = enc.encode(text), crc = crc32(d);
-    const lh = new Uint8Array([0x50, 0x4b, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(d.length), ...u32(d.length), ...u16(nb.length), 0, 0]);
-    parts.push(lh, nb, d);
-    cd.push(new Uint8Array([0x50, 0x4b, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 0x21, 0, ...u32(crc), ...u32(d.length), ...u32(d.length), ...u16(nb.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...u32(off)]), nb);
-    off += lh.length + nb.length + d.length;
-  });
-  const cdl = cd.reduce((a, b) => a + b.length, 0);
-  parts.push(...cd, new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cdl), ...u32(off), 0, 0]));
-  return new Blob(parts, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-}
-function exportXlsx() {
-  const colL = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
-  const sheet = cells => {
-    const rows = {}; cells.forEach(([r, c, v]) => { if (v === null || v === undefined || v === '') return; (rows[r] = rows[r] || []).push([c, v]); });
-    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
-      Object.keys(rows).map(Number).sort((a, b) => a - b).map(r => `<row r="${r}">` + rows[r].sort((a, b) => a[0] - b[0]).map(([c, v]) => typeof v === 'number' ? `<c r="${colL(c)}${r}"><v>${v}</v></c>` : `<c r="${colL(c)}${r}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`).join('') + '</row>').join('') + '</sheetData></worksheet>';
-  };
-  const sheets = [];
-  const cl = []; cl.push([5, 2, 'Classe'], [5, 3, 'Titulaire français'], [5, 4, 'Matricule (FR)'], [5, 5, 'Corps & grade (FR)'], [5, 6, 'Titulaire arabe'], [5, 7, 'Matricule (AR)'], [5, 8, 'Corps & grade (AR)']);
-  CLASSES.forEach((k, i) => { const c = S.classes[k]; cl.push([6 + i, 2, k], [6 + i, 3, c.titFR], [6 + i, 4, c.matFR], [6 + i, 5, c.gradeFR], [6 + i, 6, c.titAR], [6 + i, 7, c.matAR], [6 + i, 8, c.gradeAR]); });
-  const lab = [['inspAcad', "Inspection d'académie"], ['ief', 'Inspection (IEF)'], ['ecole', 'École'], ['district', 'District'], ['annee', 'Année scolaire'], ['directeur', 'Directeur / Directrice']];
-  lab.forEach(([k, l], i) => cl.push([15 + i, 2, l], [15 + i, 4, S.school[k]]));
-  sheets.push(['CLASSES', cl]);
-  CLASSES.forEach(k => {
-    const c = []; const H = ['N°', "Date d'entrée", 'Prénoms', 'Nom', 'Sexe G/F', 'Date de naissance', 'Lieu de naissance', 'Classe', 'Scolarité', 'Classe(s) doublée(s)', 'Matricule', 'Prénom du père', 'Tél. du père', 'Prénom & nom de la mère', 'Tél. de la mère'];
-    H.forEach((h, i) => c.push([4, i + 1, h]));
-    [1, 2, 3].forEach(t => FIELDS.forEach((f, j) => { c.push([4, 16 + 13 * (t - 1) + j, 'T' + t + ' ' + FIELD_SHORT[f]]); }));
-    const b = baremeOf(S, k); [1, 2, 3].forEach(t => b.forEach((x, j) => { if (x) c.push([6, 16 + 13 * (t - 1) + j, x]); }));
-    S.students[k].forEach((s, i) => {
-      const r = 7 + i;
-      c.push([r, 1, i + 1], [r, 2, s.entree], [r, 3, s.prenoms], [r, 4, s.nom], [r, 5, s.sexe], [r, 6, s.naissance], [r, 7, s.lieu], [r, 8, k], [r, 9, s.scolarite], [r, 10, s.doubles], [r, 11, s.matricule], [r, 12, s.pere], [r, 13, s.telPere], [r, 14, s.mere], [r, 15, s.telMere]);
-      s.notes.forEach((n, t) => n.forEach((x, j) => { if (isNum(x)) c.push([r, 16 + 13 * t + j, x]); }));
-    });
-    sheets.push(['Saisie ' + k, c]);
-  });
-  const p = []; p.push([16, 1, 'Moyenne de passage (/10)'], [16, 2, S.passage], [17, 1, 'Seuil de maîtrise (part du barème)'], [17, 2, S.seuil]);
-  p.push([21, 1, 'Discipline']); CLASSES.forEach((k, i) => p.push([21, 2 + i, k]));
-  FIELDS.forEach((f, i) => { p.push([22 + i, 1, ['Langue & Communication - Ressources', 'Langue & Communication - Compétence', 'Mathématiques - Ressources', 'Mathématiques - Compétence', 'Développement durable - Ressources', 'Développement durable - Compétence', 'Découverte du monde - Ressources', 'Découverte du monde - Compétence', 'Éducation artistique', 'Éducation religieuse - Ressources', 'Éducation religieuse - Compétence', 'Langue arabe - Ressources', 'Langue arabe - Compétence'][i]]); CLASSES.forEach((k, ci) => p.push([22 + i, 2 + ci, S.bareme[f][ci]])); });
-  p.push([36, 1, 'Moyenne à partir de (/10)'], [36, 2, 'Mention'], [36, 5, 'الملاحظة']);
-  S.mentions.forEach((m, i) => p.push([37 + i, 1, m[0]], [37 + i, 2, m[1]], [37 + i, 5, m[2]]));
-  sheets.push(['Paramètres', p]);
-  const files = [
-    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' + sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>'],
-    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map((s, i) => `<sheet name="${esc(s[0])}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>'],
-    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + '</Relationships>']
-  ];
-  sheets.forEach((s, i) => files.push([`xl/worksheets/sheet${i + 1}.xml`, sheet(s[1])]));
-  return zipStore(files);
-}
+/* ===== Historique ===== */
+R.historique=v=>{v.innerHTML=head('Historique','Inventaires enregistrés (bouton 💾 Enregistrer dans Comptage des produits).')+
+ (S.historique.map((h,i)=>`<div class="card"><div class="clh"><b>${esc(h.nom)}</b><span class="mut">${fdate(h.date)}</span><button class="del" data-del="${i}">✕</button></div>
+ <table class="bt sm"><tbody><tr><td>Marchandises</td><td class="r">${M(h.c.marchandises)}</td></tr><tr><td>Liquidité</td><td class="r">${M(h.c.liquidite)}</td></tr><tr><td>Clients</td><td class="r">${M(h.c.clients)}</td></tr><tr><td>Avoir global</td><td class="r">${M(h.c.avoirGlobal)}</td></tr><tr><td>Fournisseurs</td><td class="r">${M(h.c.fournisseurs)}</td></tr><tr><td>Avoir réel</td><td class="r">${M(h.c.avoirReel)}</td></tr><tr><td>Fonds</td><td class="r">${M(h.c.fonds)}</td></tr><tr class="tt"><td>Bénéfice global</td><td class="r">${M(h.c.benefice)}</td></tr></tbody></table></div>`).join('')||'<p class="mut c">Aucun inventaire enregistré.</p>');
+ v.onclick=e=>{const d=e.target.closest('[data-del]');if(d&&confirm('Supprimer cet inventaire de l\'historique ?')){S.historique.splice(+d.dataset.del,1);save();render()}}};
 
-/* ---------- LISTES NOMINATIVES ---------- */
-routes.listes = (v, cls) => {
-  cls = CLASSES.includes(cls) ? cls : S.active; S.active = cls;
-  const L = S.students[cls].filter(s => fullName(s));
-  const c = S.classes[cls];
-  const fd = d => d ? d.split('-').reverse().join('/') : '';
-  v.innerHTML = head('Listes nominatives', 'Classe ' + cls) + classTabs(cls, k => '#/listes/' + k) +
-    `<div class="bar no-print"><button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div>
-   <div class="sheet">${printHead(cls, 'LISTE NOMINATIVE DES ÉLÈVES')}
-   <div class="tw"><table class="tb pt"><thead><tr><th>N°</th><th>Prénoms</th><th>Nom</th><th>Sexe</th><th>Date de naissance</th><th>Lieu</th><th>Matricule</th><th>Père</th><th>Tél. père</th><th>Mère</th><th>Tél. mère</th></tr></thead><tbody>
-   ${L.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.prenoms)}</td><td>${esc(s.nom)}</td><td>${esc(s.sexe)}</td><td>${fd(s.naissance)}</td><td>${esc(s.lieu)}</td><td>${esc(s.matricule)}</td><td>${esc(s.pere)}</td><td>${esc(s.telPere)}</td><td>${esc(s.mere)}</td><td>${esc(s.telMere)}</td></tr>`).join('')}</tbody></table></div>
-   <p class="sm">Garçons : <b>${L.filter(s => s.sexe === 'G').length}</b> · Filles : <b>${L.filter(s => s.sexe === 'F').length}</b> · Total : <b>${L.length}</b></p>
-   <div class="sign"><div>Le Maître / La Maîtresse<br><b>${esc(c.titFR)}</b></div><div>Le Directeur / La Directrice<br><b>${esc(S.school.directeur)}</b></div></div></div>`;
-};
+/* ===== Paramètres, sauvegarde, export ===== */
+function download(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
+ files.forEach(([name,text])=>{const nb=enc.encode(name),d=enc.encode(text),crc=crc32(d);const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),0,0]);parts.push(lh,nb,d);
+  cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);off+=lh.length+nb.length+d.length});
+ const cdl=cd.reduce((a,b)=>a+b.length,0);parts.push(...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),0,0]));
+ return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function exportXlsx(){const c=calc();
+ const col=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+ const sh=rows=>'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>v===''||v==null?'':typeof v==='number'?`<c r="${col(j+1)}${i+1}"><v>${v}</v></c>`:`<c r="${col(j+1)}${i+1}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>';
+ const sheets=[['Synthèse',[[S.magasin+' — Inventaire du '+fdate(today())],[],...kpis(c).map(k=>[k[0],Math.round(k[2]*100)/100,k[3]])]],
+  ['Produits',[['Produit',"Prix d'achat",'Prix de vente','Quantité','Prix total','Code-barres'],...S.produits.filter(p=>p.nom).map(p=>[p.nom,num(p.achat),num(p.vente),num(p.qte),pu(p)*num(p.qte),p.code||'']),['MARCHANDISES TOTAL','','','',c.marchandises]]],
+  ['Liquidité',[['Compte','Montant'],...S.liquidite.map(x=>[x.nom,num(x.montant)])]],['Clients',[['Client','Montant dû'],...S.clients.map(x=>[x.nom,num(x.montant)])]],['Fournisseurs',[['Fournisseur','Montant dû'],...S.fournisseurs.map(x=>[x.nom,num(x.montant)])]]];
+ const f=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${esc(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>']];
+ sheets.forEach((s,i)=>f.push([`xl/worksheets/sheet${i+1}.xml`,sh(s[1])]));return zip(f)}
+R.params=v=>{v.innerHTML=head('Paramètres')+`<div class="card"><label class="f"><span>Nom du magasin</span><input id="mg" value="${esc(S.magasin)}"></label>
+ <label class="f"><span>Devise</span><input id="dv" value="${esc(S.devise)}"></label>
+ <label class="f"><span>Les marchandises sont valorisées au</span><select id="vl"><option value="achat">Prix d'achat (recommandé)</option><option value="vente">Prix de vente</option></select></label></div>
+ <div class="card"><h3>Sauvegarde</h3><p class="mut">Les données sont dans cet appareil. Sauvegardez régulièrement.</p>
+ <div class="bar"><button class="pri" id="xj">⬇ Sauvegarde (.json)</button><button id="xx">⬇ Export Excel (.xlsx)</button><label class="filebtn">⬆ Restaurer une sauvegarde<input type="file" id="ij" accept=".json" hidden></label></div>
+ <div class="bar"><button id="ic">📥 Charger la liste des produits (sans écraser)</button></div>
+ <div class="bar"><button class="danger" id="rs">Tout effacer</button></div><div class="msg" id="msg"></div></div>`;
+ $('#vl').value=S.val;
+ v.oninput=e=>{if(e.target.id==='mg')S.magasin=e.target.value;if(e.target.id==='dv')S.devise=e.target.value;save()};
+ v.onchange=async e=>{if(e.target.id==='vl'){S.val=e.target.value;save()}
+  if(e.target.id==='ij'&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(!o.produits)throw 0;if(!confirm('Remplacer les données actuelles ?'))return;S=o;save();$('#msg').textContent='Sauvegarde restaurée.'}catch(x){$('#msg').textContent='Fichier invalide.'}}};
+ v.onclick=e=>{const i=e.target.id;const d=today();
+  if(i==='xj')download('Inventaire_sauvegarde_'+d+'.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
+  if(i==='xx')download('Inventaire_'+d+'.xlsx',exportXlsx());
+  if(i==='ic'){const nk=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');const ex=new Map(S.produits.map(p=>[nk(p.nom),p]));let a=0,m=0;
+   CATALOGUE.forEach(c=>{const p=ex.get(nk(c[0]));if(!p){S.produits.push({id:uid(),nom:c[0],achat:c[1]==null?'':c[1],vente:'',qte:''});a++}else if((p.achat===''||p.achat==null)&&c[1]!=null){p.achat=c[1];m++}});
+   save();$('#msg').textContent=a+' produit(s) ajouté(s), '+m+' prix complété(s). Rien n\'a été écrasé.'}
+  if(i==='rs'&&confirm('Effacer TOUTES les données ?')&&confirm('Dernière confirmation : tout sera perdu.')){S=def();save();render()}}};
 
-/* ---------- BULLETINS ---------- */
-const BUL_FR = [['LC - Ressources', 0], ['LC - Compétence', 1], ['Maths - Ressources', 2], ['Maths - Compétence', 3], ['EDD - Ressources', 4], ['EDD - Compétence', 5], ['Découv. monde - Ress.', 6], ['Découv. monde - Comp.', 7], ['Art', 8]];
-const BUL_AR = [['التربية الدينية  ER - Ress.', 9], ['التربية الدينية  ER - Comp.', 10], ['اللغة والتّواصل  Ress.', 11], ['اللغة والتّواصل  Comp.', 12]];
-routes.bulletins = (v, t, cls) => {
-  t = [1, 2, 3].includes(+t) ? +t : 1; cls = CLASSES.includes(cls) ? cls : S.active; S.active = cls;
-  const T = calcTrim(S, cls, t), A = calcAnnual(S, cls), b = T.bar;
-  const idxs = T.map((r, i) => r.named ? i : -1).filter(i => i >= 0);
-  const sel = new URLSearchParams(location.search).get('x');
-  const trLab = t === 1 ? '1er' : t + 'e';
-  v.innerHTML = head('Bulletins — ' + trLab + ' trimestre', 'Classe ' + cls) + classTabs(cls, k => `#/bulletins/${t}/${k}`) +
-    `<div class="seg no-print">${[1, 2, 3].map(x => `<a class="${x === t ? 'on' : ''}" href="#/bulletins/${x}/${cls}">${x === 1 ? '1er' : x + 'e'} trimestre</a>`).join('')}</div>
-    <div class="bar no-print"><select id="who"><option value="all">Toute la classe (${idxs.length} bulletins)</option>${idxs.map(i => `<option value="${i}">${i + 1}. ${esc(fullName(T[i].s))}</option>`).join('')}</select><button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div>
-    <div id="buls"></div>`;
-  const row = (lab, j, r) => {
-    if (!b[j]) return '';
-    const x = r.v[j]; const m = isNum(x) ? mentionOf(S, x / b[j] * 10) : null;
-    return `<tr><td>${lab}</td><td class="c">${fmt(x, 2).replace(/,00$/, '').replace(/,(\d)0$/, ',$1')}</td><td class="c">${b[j]}</td><td>${m ? esc(m[1]) : ''}</td><td dir="rtl">${m ? esc(m[2]) : ''}</td></tr>`;
-  };
-  const tot = (lab, x, mx) => { const m = isNum(x) && mx ? mentionOf(S, x / mx * 10) : null; return `<tr class="tt"><td>${lab}</td><td class="c">${fmt(x, 2).replace(/,00$/, '')}</td><td class="c">${mx || ''}</td><td>${m ? esc(m[1]) : ''}</td><td dir="rtl">${m ? esc(m[2]) : ''}</td></tr>`; };
-  const cm = S.classes[cls], sc = S.school;
-  const stat = calcStats(S, cls); const cAvg = stat.classe[t - 1];
-  const one = i => {
-    const r = T[i], a = A[i], s = r.s;
-    const fd = d => d ? d.split('-').reverse().join('/') : '';
-    const mAn = mentionOf(S, r.moyFA);
-    return `<div class="bul"><div class="ofhead c3"><div><b>RÉPUBLIQUE DU SÉNÉGAL</b><br>MINISTÈRE DE L'ÉDUCATION NATIONALE<br>${esc(sc.inspAcad)}<br>${esc(sc.ief)}</div><div class="r"><b>BULLETIN DE NOTES</b><br>${trLab.toUpperCase()} TRIMESTRE<br>École : ${esc(sc.ecole)}</div></div>
-    <div class="idl"><div><b>Prénoms et nom :</b> ${esc(fullName(s))}</div><div><b>Né(e) le :</b> ${fd(s.naissance)} à ${esc(s.lieu)}</div><div><b>Classe :</b> ${cls} &nbsp; <b>N° :</b> ${i + 1} &nbsp; <b>Année scolaire :</b> ${esc(sc.annee)} &nbsp; <b>Effectif :</b> ${idxs.length}${s.matricule ? ' &nbsp; <b>Matricule :</b> ' + esc(s.matricule) : ''}</div></div>
-    <table class="bt"><thead><tr><th>Matières المواد</th><th>Notes</th><th>Sur</th><th>Appréciations</th><th>الملاحظة</th></tr></thead><tbody>
-    ${BUL_FR.map(([l, j]) => row(l, j, r)).join('')}${tot('TOTAL FRANÇAIS', r.totFR, T.maxFR)}</tbody></table>
-    <table class="bt"><thead><tr><th>Matières المواد</th><th>Notes</th><th>Sur</th><th>Appréciations</th><th>الملاحظة</th></tr></thead><tbody>
-    ${BUL_AR.map(([l, j]) => row(l, j, r)).join('')}${tot('TOTAL ARABE', r.totAR, T.maxAR)}</tbody></table>
-    <table class="bt rec"><thead><tr><th>Récapitulatif</th><th>Moyenne /10</th><th>Rang</th><th>Résultat</th></tr></thead><tbody>
-     <tr><td>Français</td><td class="c">${fmt(r.moyFR)}</td><td class="c">${r.rangFR || ''}</td><td class="c">${isNum(r.moyFR) ? (r.moyFR >= S.passage ? 'ADMIS(E)' : 'INSUFFISANT') : ''}</td></tr>
-     <tr><td>Arabe العربية</td><td class="c">${fmt(r.moyAR)}</td><td class="c">${r.rangAR || ''}</td><td class="c">${isNum(r.moyAR) ? (r.moyAR >= S.passage ? 'ADMIS(E)' : 'INSUFFISANT') : ''}</td></tr>
-     <tr class="tt"><td>FRANCO-ARABE</td><td class="c">${fmt(r.moyFA)}</td><td class="c">${r.rangFA || ''}</td><td class="c">${r.resultat}</td></tr>
-     <tr><td>Moyenne de la classe</td><td class="c">${cAvg ? fmt(cAvg.avg) : ''}</td><td colspan="2">${mAn ? esc(mAn[1]) + ' — ' : ''}<span dir="rtl">${mAn ? esc(mAn[2]) : ''}</span></td></tr></tbody></table>
-    <table class="bt rec"><thead><tr><th>Synthèse annuelle</th><th>1er trim.</th><th>2e trim.</th><th>3e trim.</th></tr></thead><tbody>
-     <tr><td>Moyenne</td><td class="c">${fmt(a.m[0])}</td><td class="c">${t >= 2 ? fmt(a.m[1]) : ''}</td><td class="c">${t >= 3 ? fmt(a.m[2]) : ''}</td></tr>
-     <tr><td>Moyenne annuelle / Rang / Décision</td><td class="c">${t === 3 ? fmt(a.moy) : ''}</td><td class="c">${t === 3 ? (a.rang || '') : ''}</td><td class="c">${t === 3 ? a.decision : ''}</td></tr></tbody></table>
-    <p class="obs">Observations : ..............................................................................................................</p>
-    <div class="sign3"><div>Le(a) Maître(sse) FR / AR<br><b>${esc(cm.titFR)}${cm.titAR ? ' / ' + esc(cm.titAR) : ''}</b></div><div>Le Directeur<br><b>${esc(sc.directeur)}</b></div><div>Les parents</div></div></div>`;
-  };
-  const draw = () => { const w = $('#who').value; $('#buls').innerHTML = (w === 'all' ? idxs : [+w]).map(one).join(''); };
-  $('#who').onchange = draw; draw();
-};
-
-/* ---------- STATISTIQUES ---------- */
-routes.stats = (v, cls) => {
-  cls = CLASSES.includes(cls) ? cls : S.active; S.active = cls;
-  const st = calcStats(S, cls);
-  const block = (title, arr, annual) => {
-    const per = ['1er trimestre', '2e trimestre', '3e trimestre'].concat(annual ? ['Annuel'] : []);
-    const data = arr.concat(annual ? [annual] : []);
-    return `<div class="card"><h3>${title}</h3><div class="tw"><table class="tb st"><thead><tr><th></th>${per.map(p => `<th colspan="3">${p}</th>`).join('')}</tr><tr><th></th>${per.map(() => '<th>G</th><th>F</th><th>Total</th>').join('')}</tr></thead><tbody>
-    ${[['Effectif', 'eff'], ['Ont composé', 'comp'], ['Ont la moyenne', 'moy']].map(([l, k]) => `<tr><td class="nm w">${l}</td>${data.map(d => `<td>${d[k].G}</td><td>${d[k].F}</td><td><b>${d[k].T}</b></td>`).join('')}</tr>`).join('')}
-    <tr class="tot"><td class="nm w">% de réussite</td>${data.map(d => `<td>${pc(d.pct.G)}</td><td>${pc(d.pct.F)}</td><td><b>${pc(d.pct.T)}</b></td>`).join('')}</tr></tbody></table></div></div>`;
-  };
-  const perfLab = { LC: 'LC français', Maths: 'Mathématiques', ESVS: 'ESVS', ER: 'Éducation religieuse التربية الدينية', LCAR: 'LC arabe اللغة والتّواصل' };
-  v.innerHTML = head('Statistiques', 'Classe ' + cls + (st.FA[0].eff.G + st.FA[0].eff.F < st.FA[0].eff.T ? ' — ⚠ le sexe (G/F) n\'est pas renseigné pour tous les élèves : complétez-le dans Saisie → Élèves.' : '')) + classTabs(cls, k => '#/stats/' + k) +
-    `<div class="bar no-print"><button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div><div class="sheet">${printHead(cls, 'STATISTIQUES')}` +
-    block('Résultats franco-arabe', st.FA, st.annuel) + block('Résultats français', st.FR) + block('Résultats arabe', st.AR) +
-    `<div class="card"><h3>Performance : élèves atteignant le seuil de maîtrise (${Math.round(S.seuil * 100)} % du barème)</h3><div class="tw"><table class="tb st"><thead><tr><th></th>${['1er', '2e', '3e'].map(p => `<th colspan="3">${p} trimestre</th>`).join('')}</tr><tr><th></th>${[0, 1, 2].map(() => '<th>G</th><th>F</th><th>Total</th>').join('')}</tr></thead><tbody>
-    ${Object.keys(perfLab).map(k => `<tr><td class="nm w">${perfLab[k]}</td>${st.perf[k].map(d => d ? `<td>${d.G}</td><td>${d.F}</td><td><b>${d.T}</b></td>` : '<td></td><td></td><td></td>').join('')}</tr>`).join('')}</tbody></table></div></div>
-    <div class="card"><h3>Résultats de la classe (franco-arabe)</h3><div class="tw"><table class="tb st"><thead><tr><th></th><th>1er trim.</th><th>2e trim.</th><th>3e trim.</th><th>Annuel</th></tr></thead><tbody>
-    ${[['Moyenne de la classe', 'avg'], ['Plus forte moyenne', 'max'], ['Plus faible moyenne', 'min']].map(([l, k]) => `<tr><td class="nm w">${l}</td>${st.classe.map(c => `<td>${c ? fmt(c[k]) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div>`;
-};
-
-/* ---------- CLASSEMENT ---------- */
-routes.classement = (v, cls, opt) => {
-  cls = CLASSES.includes(cls) ? cls : S.active; S.active = cls;
-  const [p, o] = (opt || '1-fa').split('-'); const per = +p || 1, ord = o || 'fa';
-  const rows = calcClassement(S, cls, per, ord);
-  const url = (pp, oo) => `#/classement/${cls}/${pp}-${oo}`;
-  v.innerHTML = head('Classement', 'Classe ' + cls) + classTabs(cls, k => `#/classement/${k}/${per}-${ord}`) +
-    `<div class="bar no-print"><select id="per"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option><option value="4">Annuel</option></select>
-     <select id="ord"><option value="fa">Mérite franco-arabe</option><option value="fr">Mérite français</option><option value="ar">Mérite arabe</option><option value="alpha">Alphabétique</option></select>
-     <button class="pri" onclick="window.print()">🖨 Imprimer / PDF</button></div>
-    <div class="sheet">${printHead(cls, 'CLASSEMENT — ' + ['1er trimestre', '2e trimestre', '3e trimestre', 'Annuel'][per - 1].toUpperCase())}
-    <div class="tw"><table class="tb pt"><thead><tr><th>Ordre</th><th>Prénoms et nom</th><th>Sexe</th>${per < 4 ? '<th>Moy. FR</th><th>Moy. AR</th>' : ''}<th>Moy. franco-arabe</th><th>Rang</th></tr></thead><tbody>
-    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td class="nm">${esc(fullName(r.s))}</td><td>${esc(r.s.sexe)}</td>${per < 4 ? `<td>${fmt(r.fr)}</td><td>${fmt(r.ar)}</td>` : ''}<td><b>${fmt(r.fa)}</b></td><td>${r.rang ? r.rang + (r.rang === 1 ? 'er' : 'e') : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
-  $('#per').value = per; $('#ord').value = ord;
-  $('#per').onchange = () => go(url($('#per').value, $('#ord').value).slice(1));
-  $('#ord').onchange = () => go(url($('#per').value, $('#ord').value).slice(1));
-};
-
-/* ---------- Démarrage ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-  load();
-  startCloudAuth().catch(e => { console.error(e); $('#authGate').style.display = 'flex'; $('#authMsg').textContent = 'Impossible de joindre Supabase. Vérifiez Internet et la configuration.'; });
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
-});
+document.addEventListener('DOMContentLoaded',()=>{load();$('#back').onclick=()=>{location.hash='#/home'};if(!location.hash)location.hash='#/home';else render();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if(typeof module!=='undefined'&&typeof window==='undefined')module.exports={};
 
 </script></body></html>
